@@ -4,9 +4,6 @@
 
 **两局和怀疑者的证明对弈。** 证明 √2 是无理数、素数有无穷多个：先亲手算，再找一招必胜，最后逐条回答怀疑者的追问。
 
-The name is a pun: *irrationality* as in irrational numbers, and a wink at rationality itself.
-名字是个双关：数学上的“无理性”，也是对“理性”的一种戏称。
-
 <p>
   <img src="screenshots/home-zh.png" width="250" alt="Home screen, Chinese">
   <img src="screenshots/sqrt2-fold-en.png" width="250" alt="The folding level of the √2 duel, English">
@@ -44,23 +41,6 @@ Winning level 3 of either duel at the **Lean** level unlocks a **proof review**:
 **素数对弈**：第一关只按定义判断 1、91、57（“格罗滕迪克素数”）、97、2；第二关用欧几里得的办法驳倒他的清单，其中埋了两个坑（N = 16 和 30031 = 59 × 509），最后一步步搭出一般的证明，每选对一步都会说明为什么选它；第三关同样分三档追问；终章一直运行这一招，得到欧几里得-马林数列，通向一个至今未解的问题。
 
 两局都在 Lean 档通关后解锁“证明全貌”：按逻辑顺序重走一遍证明，标出每一步的依据，以及少了这一步会出什么问题。
-
-## Publish with GitHub Pages
-
-1. Create a repository and upload `index.html`, `README.md` and the `screenshots` folder.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then the branch `main` and the folder `/ (root)`, and save.
-4. After a minute or two the game is live at `https://USERNAME.github.io/REPOSITORY/`.
-
-## Editing the content
-
-Everything is in `index.html`. All text lives in the `CONTENT` section near the top of the script, with Chinese and English side by side:
-
-- `UI`: text shared by both duels (buttons, the strictness levels, the proof review).
-- `SQ`: the √2 duel.
-- `PR`: the primes duel.
-
-The two language blocks have the same shape, so questions, explanations and translations can be changed without touching the game logic. The heading font, Noto Serif SC, is loaded from Google Fonts; without a network connection the page falls back to system fonts.
 
 ## Sources
 
