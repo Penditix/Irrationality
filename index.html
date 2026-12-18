@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrationality</title>
+<meta name="description" content="Irrationality: two proof duels with a skeptic. Prove that √2 is irrational and that there are infinitely many primes. 两局和怀疑者的证明对弈：√2 是无理数，素数有无穷多个。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fbfcff;--grid:#e7ebf5;--ink:#141b33;--mut:#55607a;--blue:#1d43c8;--red:#d1222b;--card:#ffffff;--line:#d3d9e8;--paper:#fff1bf;--flap:#ecc85e;--hl:#dce6ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--grid:#1a1f2b;--ink:#e8ecf7;--mut:#9aa4bb;--blue:#8eacff;--red:#ff7676;--card:#161a23;--line:#2b3244;--paper:#4d4428;--flap:#8a733b;--hl:#22366b}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,.say,.serif{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif}
+var,.v{font-family:"Times New Roman","STIX Two Text",Georgia,serif;font-style:italic;font-size:1.08em}
+a{color:var(--blue)}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.muted{color:var(--mut)}.red{color:var(--red)}.blue{color:var(--blue)}.nw{white-space:nowrap}
+.small{font-size:14px}.mid{font-size:18px;font-weight:600;margin:0}.big{font-size:20px;font-weight:600;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:4px}
+.brand{font-family:"Noto Serif SC",Georgia,serif;font-weight:900;font-size:18px;color:var(--ink);text-decoration:none}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:2px}
+.lang button{min-height:40px;min-width:52px;padding:4px 12px;border:0;border-radius:999px;background:transparent;font-size:15px;color:var(--mut)}
+.lang button.on{background:var(--ink);color:var(--bg);font-weight:600}
+
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(42px,12vw,64px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-0.5px}
+.hero .tag{font-size:20px;margin:10px 0 0;font-weight:600}
+.hero .lead{margin:10px 0 0;color:var(--mut);max-width:36em}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:22px 0 0}
+.gcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border:1.5px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none}
+.gcard b{font-size:21px;display:block}
+.gcard p{margin:6px 0 12px;color:var(--mut);font-size:15px}
+.gcard svg{width:96px;height:96px}
+.note{margin:16px 0 0}
+.foot{margin:28px 0 40px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:14px;color:var(--mut)}
+
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:15px}
+.ghead h2{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:2px 0 10px;font-weight:900}
+.sub{margin:0;color:var(--mut);max-width:36em}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.nav button{min-height:44px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px;color:var(--mut)}
+.nav button.done{color:var(--ink)}
+.nav button.on{border-color:var(--blue);color:var(--blue);font-weight:600}
+
+#stage{padding:4px 0 56px}
+.row{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0}
+.sk{width:60px;height:60px;flex:none}
+.say{flex:1;background:var(--card);border:1.5px solid var(--ink);border-radius:4px 16px 16px 16px;padding:11px 15px;font-size:17px;line-height:1.6}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 0}
+.card p{margin:8px 0 0}.card p:first-child{margin-top:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.fb{min-height:1.65em;margin:10px 0 0}
+.opts{display:grid;gap:8px;margin:12px 0 0}
+.opt{min-height:46px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;line-height:1.55}
+.opt.ok{border-color:var(--blue);background:var(--hl)}
+.opt.no{border-color:var(--red);color:var(--red)}
+.pen{border-left:3px solid var(--red);padding:4px 0 4px 12px;color:var(--red);font-family:"Noto Serif SC","Songti SC",Georgia,serif}
+.okline{border-left:3px solid var(--blue);padding:4px 0 4px 12px;color:var(--blue);margin:8px 0 0}
+.inl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.inl input{flex:1 1 140px;max-width:240px;height:46px;font-size:18px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.chips span{min-width:40px;text-align:center;padding:5px 10px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-family:"Times New Roman",Georgia,serif;font-size:18px;font-weight:600}
+ul.rules{margin:14px 0 0;padding-left:1.2em}
+ul.rules li{margin:4px 0}
+figure{margin:14px 0 0}
+.board{width:100%;height:auto;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+svg text{font-size:14px;fill:var(--ink)}
+svg .vl{font-family:"Times New Roman","STIX Two Text",Georgia,serif;font-style:italic;font-size:16px}
+
+.fracrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fracrow p{margin:0;flex:1;min-width:170px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:"Times New Roman",Georgia,serif;font-size:46px;line-height:1.05;font-weight:600;color:var(--blue);min-width:2.2em}
+.frac i{display:block;width:100%;height:2px;background:var(--blue);margin:5px 0}
+.calc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin:14px 0 0}
+.calc label{font-size:18px;white-space:nowrap}
+.calc input{width:100%;max-width:220px;height:46px;font-size:18px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ladder{margin:18px 0 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px}
+.ladder div{display:flex;flex-wrap:wrap;gap:4px 12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ladder .f{width:4.6em;color:var(--mut)}
+.ladder b{color:var(--blue);font-weight:700}
+
+.lv{display:grid;gap:8px;margin:12px 0 0}
+.lv button{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.lv button.on{border-color:var(--blue);background:var(--hl)}
+.lv b{display:block;font-size:17px}
+.lv span{font-size:14px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut);margin:0 0 8px}
+.recap{margin:16px 0 0;padding:14px 0 0;border-top:1.5px solid var(--line)}
+.rc{margin:10px 0 14px;padding-left:1.5em}
+.rc li{margin:0 0 14px}
+.rc .by{margin:4px 0 0;font-size:14px;color:var(--blue)}
+.rc .why{margin:6px 0 0;padding:4px 0 4px 12px;border-left:3px solid var(--red);font-size:15px}
+
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.picks button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-family:"Times New Roman",Georgia,serif;font-size:18px}
+.picks button.on{border-color:var(--blue);color:var(--blue);background:var(--hl)}
+.chain{margin:14px 0 0}
+.chain .c{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.chain .pq{font-family:"Times New Roman",Georgia,serif;font-size:20px;font-weight:600;min-width:5.5em}
+.chain .ar{padding:2px 0 2px 18px;color:var(--mut);font-size:14px}
+.sg{font-weight:700}
+details{margin:14px 0 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+summary{cursor:pointer;min-height:30px;font-weight:600}
+details p{margin:10px 0 0}
+
+.hund{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.hund span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:6px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hund .pr{background:var(--hl);color:var(--blue);font-weight:700}
+.hund .one{outline:1.5px dashed var(--red);outline-offset:-2px;color:var(--red)}
+.cap{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.bars{margin:14px 0 0;display:grid;gap:4px}
+.bars div{display:grid;grid-template-columns:5.6em minmax(0,1fr) 1.8em;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.bars i{display:block;height:12px;border-radius:3px;background:var(--blue)}
+.bars b{text-align:right;font-weight:600}
+.def{border-color:var(--ink)}
+.def ol{margin:6px 0 0;padding-left:1.6em}
+.cands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.cands button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-family:"Times New Roman",Georgia,serif;font-size:20px;font-weight:600}
+.cands button.tt{border-color:var(--blue);background:var(--hl);color:var(--blue)}
+.tlog{margin:10px 0 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;color:var(--mut)}
+.proof{margin:12px 0 0;padding-left:1.6em}
+.proof li{margin:6px 0}
+.mach{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;min-height:40px}
+.mach span{padding:5px 10px;border-radius:999px;border:1.5px solid var(--blue);background:var(--hl);color:var(--blue);font-family:"Times New Roman",Georgia,serif;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.mach span.new{background:var(--blue);color:var(--card)}
+.mach span.emp{border-style:dashed;background:transparent;color:var(--mut)}
+.step{margin:12px 0 0;font-size:15px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="sk" viewBox="0 0 64 64">
+<circle cx="31" cy="35" r="22" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>
+<path d="M14 26 q4 -14 18 -13 q12 0 17 9" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M19 28 q5 -7 11 -3" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M35 29 h10" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="35" r="2.4" fill="var(--ink)"/>
+<path d="M36 35 h8" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M24 47 q8 -4 15 1" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+<g transform="rotate(28 52 22)"><rect x="49" y="8" width="6" height="26" rx="2" fill="var(--red)"/><path d="M49 34 l3 6 l3 -6z" fill="var(--ink)"/></g>
+</symbol>
+</svg>
+<header class="wrap top">
+<a class="brand" href="#" id="brand">Irrationality</a>
+<div class="lang" role="group" aria-label="Language / 语言"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+</header>
+<main class="wrap" id="app"><noscript><p>Irrationality needs JavaScript. / 这个游戏需要开启 JavaScript。</p></noscript></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const app=$('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LANG=(()=>{try{const s=localStorage.getItem('irrationality-lang');if(s==='zh'||s==='en')return s;}catch(e){}return (navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en';})();
+
+/* =====================================================================
+   CONTENT
+   All text lives here. Chinese and English blocks have the same shape:
+   UI = shared interface text, SQ = the √2 duel, PR = the primes duel.
+   ===================================================================== */
+const V=s=>'<var>'+s+'</var>';
+const UI={
+zh:{
+  back:'← 返回首页',home:'回到首页',tag:'两局和怀疑者的证明对弈',
+  lead:'√2 是无理数，素数有无穷多个。他出招，你应招：先亲手算，再找一招必胜，最后接受他的逐条追问。',
+  pen:'准备好纸和笔。√2 那一局还需要一张可以折的纸。',
+  play:'开始',
+  pun:'Irrationality：数学上的“无理性”，也是对“理性”的一种戏称。',
+  stop:'。',won:'怀疑者认输了。',strictL:'严格程度：',rejected:n=>'被驳回 '+n+' 次',qOf:(i,n)=>'第 '+i+' / '+n+' 问',
+  nextQ:'下一问',anyMore:'他还有话说吗',harder:'换更严格的一档：',toFin:'去终章',start:'开始接受追问',
+  pick:'选一档严格程度。越往下，他问得越细。',
+  yes:['……这一步我认了。','行，这条算你过。','嗯。下一个。','这个我没话说。'],
+  recapTitle:'证明全貌',recapSubLean:'按逻辑顺序把证明重新走一遍。每一步下面是它的依据，红线后面是：少了这一步，会出什么问题。',recapSub:'按逻辑顺序把证明重新走一遍。每一步下面是它的依据。',
+  by:'依据：',recapLean:'拿掉任何一步，怀疑者都有一句具体的反击。这就是“严格”的意思：不是写得多，而是每一句都扛得住追问。',
+  recapLock:'选 Lean 档再通关一次，可以解锁“每一步为什么少不了”。',
+  cont:'继续',again:'重新开始',concede:'……好吧，我认输。',fail:'验证失败',
+  empty:'先填一个数。',nonnum:'填一个正整数就行。'
+},
+en:{
+  back:'← Back to menu',home:'Back to menu',tag:'Two proof duels with a skeptic',
+  lead:'√2 is irrational, and there are infinitely many primes. He makes a claim, you answer: compute by hand, find a move that always wins, then survive his questions one step at a time.',
+  pen:'Have pen and paper ready. The √2 duel also needs a sheet of paper you can fold.',
+  play:'Play',
+  pun:'Irrationality: as in irrational numbers, and a wink at rationality itself.',
+  stop:'.',won:'The skeptic concedes.',strictL:'Strictness: ',rejected:n=>'rejected '+n+(n===1?' time':' times'),qOf:(i,n)=>'question '+i+' of '+n,
+  nextQ:'Next question',anyMore:'Anything else?',harder:'Try a stricter level: ',toFin:'Go to the finale',start:'Face his questions',
+  pick:'Choose how strict he is. The further down, the finer his questions.',
+  yes:['…Fine, I accept that step.','All right, that one passes.','Hm. Next.','I have nothing to say to that.'],
+  recapTitle:'The whole proof',recapSubLean:'The proof again, in logical order. Under each step: what it rests on, and after the red line, what goes wrong without it.',recapSub:'The proof again, in logical order. Under each step: what it rests on.',
+  by:'Rests on: ',recapLean:'Remove any step and the skeptic has a concrete comeback. That is what rigor means: not writing more, but making every sentence stand up to questioning.',
+  recapLock:'Win again at the Lean level to unlock “why no step can be left out”.',
+  cont:'Continue',again:'Start over',concede:'…All right, I give up.',fail:'Check failed',
+  empty:'Enter a number first.',nonnum:'A positive whole number, please.'
+}};
+
+const SQ={
+zh:{
+  title:'√2 对弈',
+  card:'验算、折纸、接受追问：证明正方形的对角线和边长，不能用同一把尺子量尽。',
+  sub:'怀疑者坚持说：存在两个正整数 '+V('p')+'、'+V('q')+'，使 <span class="nw">'+V('p')+'² = 2'+V('q')+'²</span>。你的任务，是让他认输。',
+  nav:['开场','第一关 · 差一点','第二关 · 折纸','第三关 · 追问','终章'],
+  pro:{say:'单位正方形的对角线和边长，一定能用同一把尺子量尽。也就是说，对角线正好是边长的 '+V('p')+'/'+V('q')+' 倍。',
+    figAria:'正方形边长恰好 5 格，对角线量到第 7 格后还剩一点',figTop:'量到第 7 格，还剩 0.07 格',figSide:'边长：正好 5 格',figDiag:'对角线：7 格多一点',
+    rules:['他出招，你应招。每一关都要你亲手算、亲手折。','准备好纸和笔，再找一张能折的纸。','第一关验算他给的分数，第二关用折纸找一招必胜，第三关回答他的追问。'],
+    go:'开始第一关'},
+  l1:{says:['这个一定行：','刚才只差一点。这个呢：','越来越近了吧？这个：','再来一个：','这次真的行了：'],
+    inst:'用纸笔算出 '+V('p')+'² 和 2'+V('q')+'²，填进来。请别用计算器。',
+    check:'核对',hint:'给我一点提示',reveal:'直接看答案',
+    empty:'先把两个数都填上。',nonnum:'只填数字就行。',
+    bothBad:'两个都不对，再算一次。',pBad:V('p')+'² 不对，再算一次。',qBad:'2'+V('q')+'² 不对，再算一次。',
+    ok:(a,b,d)=>'都对。'+a+' − '+b+' = '+d+'：差一点，但就是不相等。',
+    next:'他又拿出一个',last:'他还有吗',
+    hintQ:'2'+V('q')+'²：先算 ',hintQ2:'，再乘以 2',filled:'填好了，按“核对”。下一题试着自己算。',
+    endSay:'……好吧，下一个：239/169。再下一个：577/408。我手里还有无穷多个。',
+    end:'这样一个一个地驳，永远驳不完：他手里还有无穷多个分数。要赢，你需要一招，<b>不管他拿出哪一对</b> '+V('p')+'、'+V('q')+'，都能驳倒。',
+    toL2:'去第二关，找这一招',skip:'跳过，直接去第二关',ladderAria:'已验算的分数和 √2 的小数比较'},
+  l2:{say:'具体的数我不说了。我只告诉你：我手里有一对正整数 '+V('p')+'、'+V('q')+'，满足 <span class="nw">'+V('p')+'² = 2'+V('q')+'²</span>。',
+    intro:'<span class="nw">'+V('p')+'² = 2'+V('q')+'²</span> 就是 <span class="nw">'+V('q')+'² + '+V('q')+'² = '+V('p')+'²</span>。所以他其实在说：有一个等腰直角三角形，两条直角边都是 '+V('q')+'，斜边是 '+V('p')+'，三条边都是整数。剪一张这样的纸，跟着折。',
+    svgAria:'等腰直角三角形 ABC，直角在 C，可以沿角 A 的平分线折叠',
+    fold0:'把直角边 '+V('AC')+' 沿着 ∠'+V('A')+' 的平分线，折到斜边 '+V('AB')+' 上。手里有纸的话，真的折一下。',
+    foldBtn:'折',
+    q:[
+      {q:'折过去以后，'+V('AD')+' 就是原来的 '+V('AC')+'，长 '+V('q')+'。那么 '+V('DB')+' 是多少？',o:[V('q'),V('p')+' − '+V('q'),'2'+V('q')+' − '+V('p'),V('p')+' ÷ 2'],a:1,
+       y:'对：'+V('DB')+' = '+V('AB')+' − '+V('AD')+' = '+V('p')+' − '+V('q')+'。这一步把折纸变成了算术：新三角形的边，第一次用 '+V('p')+'、'+V('q')+' 表示了出来。',
+       n:'看看斜边 '+V('AB')+'（长 '+V('p')+'）被点 '+V('D')+' 分成了哪两段。'},
+      {q:'∠'+V('B')+' = 45°，∠'+V('BDE')+' = 90°，所以小三角形 '+V('BDE')+' 是等腰的：'+V('DE')+' = '+V('DB')+' = '+V('p')+' − '+V('q')+'。折纸又保证 '+V('CE')+' = '+V('DE')+'。那么斜边 '+V('EB')+' 是多少？',o:[V('p')+' − '+V('q'),V('q')+' − '+V('p'),'2'+V('q')+' − '+V('p'),V('p')+' − 2'+V('q')],a:2,
+       y:'对：'+V('EB')+' = '+V('CB')+' − '+V('CE')+' = '+V('q')+' − ('+V('p')+' − '+V('q')+') = 2'+V('q')+' − '+V('p')+'。新三角形的三条边都由 '+V('p')+'、'+V('q')+' 加减得到，所以都是整数。',
+       n:V('EB')+' 是 '+V('CB')+' 去掉 '+V('CE')+' 剩下的部分。'+V('CB')+' = '+V('q')+'，'+V('CE')+' = '+V('p')+' − '+V('q')+'。'}
+    ],
+    sum1:'小三角形 '+V('BDE')+'：直角边 '+V('p')+' − '+V('q')+'，斜边 2'+V('q')+' − '+V('p')+'。它还是等腰直角三角形，三条边还是整数，而且比原来的小。',
+    sum2:'换句话说，他的 ('+V('p')+', '+V('q')+') 被你变成了更小的一对 (2'+V('q')+' − '+V('p')+', '+V('p')+' − '+V('q')+')，而这一对同样满足 '+V('p')+'² = 2'+V('q')+'²。那就对它再做一次同样的事。',
+    sumBtn:'对小三角形再折一次',
+    folded:(n,chain)=>'已经折了 '+n+' 次。每次露出来的直角边：'+chain+'，每一个都是正整数。',
+    concl:'这台机器可以一直折下去，每折一次，边长就变小一点，却始终是正整数。可正整数不可能这样无限变小。所以他手里的那一对 '+V('p')+'、'+V('q')+' 根本不存在：√2 不是分数。',
+    again:'再折一次',toL3:'他不服：去第三关',limit:'再往下，屏幕的精度先撑不住了。数学上，这台机器永远停不下来。'},
+  l3:{open:'折得挺好看。可我还没服：你每一步凭什么？我要一条一条地问。',
+    levels:[{t:'同学',d:'只追问两处，说得过去就点头。'},{t:'审稿人',d:'追问四处，“显然”不算理由。'},{t:'Lean',d:'六处全问，连无限下降为什么成立都要讲清。通关后解锁完整的证明复盘。'}],
+    leanNote:'真正的 Lean 会问得更细，比如整数和正整数的区别、等腰三角形两底角为什么相等。这里只是模拟。',
+    qs:[
+      {lv:3,q:'从 '+V('p')+'² = 2'+V('q')+'² 到“有这样一个三角形”，你用了什么？',o:[
+        ['因为 √2 是无理数。','这正是我们要证明的。你在循环论证。'],
+        ['勾股定理的逆定理：三边 '+V('q')+'、'+V('q')+'、'+V('p')+' 满足 '+V('q')+'² + '+V('q')+'² = '+V('p')+'²，所以这样的三角形存在，'+V('C')+' 处是直角。',''],
+        ['随手画一个等腰直角三角形就行。','随手画的，斜边凭什么恰好是整数 '+V('p')+'？']]},
+      {lv:1,q:'折出来的小三角形，凭什么还是等腰直角三角形？',o:[
+        ['看起来像。','看起来像不算数。我把图画歪一点，你还看得出来吗？'],
+        ['从等腰直角三角形上折出来的，当然还是。','折出来的形状多了去了。你得说清楚是哪几个角。'],
+        ['折过去以后，∠'+V('ADE')+' 就是原来的 ∠'+V('ACE')+'，是直角，所以 ∠'+V('BDE')+' 也是直角；∠'+V('B')+' 本来是 45°，剩下那个角也是 45°。','']]},
+      {lv:2,q:V('CE')+' = '+V('DE')+'，凭什么？',o:[
+        ['折痕是 ∠'+V('A')+' 的平分线，'+V('C')+' 折过去落在 '+V('D')+'，'+V('C')+' 和 '+V('D')+' 关于折痕对称；'+V('E')+' 在折痕上，所以 '+V('EC')+' = '+V('ED')+'。',''],
+        [V('E')+' 是 '+V('BC')+' 的中点。','算一算：'+V('CE')+' = '+V('p')+' − '+V('q')+'，'+V('BC')+' = '+V('q')+'。'+V('p')+' − '+V('q')+' 会等于 '+V('q')+' 的一半吗？'],
+        ['显然。','“显然”是作者在赌读者不会追问。我追问了。']]},
+      {lv:1,q:'新的边长 '+V('p')+' − '+V('q')+' 和 2'+V('q')+' − '+V('p')+'，凭什么还是整数？',o:[
+        ['因为折纸不改变长度。','2'+V('q')+' − '+V('p')+' 这一段，原来的三角形里根本没有。你得从 '+V('p')+'、'+V('q')+' 算出来。'],
+        ['因为 '+V('p')+' 和 '+V('q')+' 都是偶数。','谁说它们是偶数？那是另一个证明里的事。'],
+        ['整数减整数，还是整数。','']]},
+      {lv:2,q:'新三角形真的更小吗？凭什么 0 &lt; '+V('p')+' − '+V('q')+' &lt; '+V('q')+'？',o:[
+        ['由 '+V('p')+'² = 2'+V('q')+'²，得 '+V('q')+'² &lt; '+V('p')+'² &lt; 4'+V('q')+'²，所以 '+V('q')+' &lt; '+V('p')+' &lt; 2'+V('q')+'。',''],
+        ['因为图上它更小。','图只是一个例子。我要的是对任何满足 '+V('p')+'² = 2'+V('q')+'² 的 '+V('p')+'、'+V('q')+' 都成立的理由。'],
+        ['因为 '+V('p')+' 比 '+V('q')+' 大。','这只说明 '+V('p')+' − '+V('q')+' &gt; 0。那 '+V('p')+' − '+V('q')+' &lt; '+V('q')+' 呢？']]},
+      {lv:3,q:'“正整数不能无限变小”，这一步怎么说才严格？',o:[
+        ['折了很多次都没出问题，所以不会出问题。','你折一万次，也只是一万个例子。'],
+        ['三角形太小，就折不动了。','纸会折不动，数学里的三角形不会。'],
+        ['最小数原理：在所有满足条件的数对里，取 '+V('q')+' 最小的那一对；折一次得到 '+V('q')+' 更小的一对，矛盾。','']]}
+    ],
+    steps:[
+      {s:'假设 √2 = '+V('p')+'/'+V('q')+'，'+V('p')+'、'+V('q')+' 是正整数，也就是 '+V('p')+'² = 2'+V('q')+'²。',by:'反证法',
+       w:'少了“正整数”这个条件，后面的下降就无从谈起：实数可以无限变小，正整数不行。整个证明从头到尾都在用它。'},
+      {s:'存在一个直角边为 '+V('q')+'、斜边为 '+V('p')+' 的等腰直角三角形。',by:'勾股定理的逆定理',
+       w:'少了这一步，折纸只是在随手画的图上做文章。三边满足 '+V('q')+'² + '+V('q')+'² = '+V('p')+'²，才保证这个三角形真的存在，而且 '+V('C')+' 是直角。'},
+      {s:'沿 ∠'+V('A')+' 的平分线折，'+V('C')+' 落在斜边上的点 '+V('D')+'，'+V('AD')+' = '+V('q')+'。',by:'折叠不改变长度',
+       w:'少了这一步，就造不出新的三角形。'+V('AD')+' = '+V('AC')+' 是折纸带来的关键等式，后面每条边的长度都从它算出来。'},
+      {s:V('CE')+' = '+V('DE')+'，∠'+V('BDE')+' = 90°，三角形 '+V('BDE')+' 是等腰直角三角形。',by:'关于折痕对称；三角形内角和',
+       w:'少了这一步，你不知道新三角形和原来的“长得一样”，同一招就不能再用一次。“看起来像”不算数，必须是 ∠'+V('ADE')+' = ∠'+V('ACE')+' = 90° 加上 ∠'+V('B')+' = 45°。'},
+      {s:'新三角形的边长是 '+V('p')+' − '+V('q')+' 和 2'+V('q')+' − '+V('p')+'，都是整数。',by:'整数加减还是整数',
+       w:'少了这一步，新三角形的边可能不是整数，下降就断了。2'+V('q')+' − '+V('p')+' 这一段在原来的三角形里根本没有，只能从 '+V('p')+'、'+V('q')+' 算出来。'},
+      {s:'0 &lt; '+V('p')+' − '+V('q')+' &lt; '+V('q')+'：新三角形严格更小。',by:'由 '+V('p')+'² = 2'+V('q')+'² 得 '+V('q')+' &lt; '+V('p')+' &lt; 2'+V('q'),
+       w:'少了这一步，“折了又折”未必在变小。而且理由必须对所有满足 '+V('p')+'² = 2'+V('q')+'² 的 '+V('p')+'、'+V('q')+' 都成立，不能只看图。'},
+      {s:'取 '+V('q')+' 最小的那个三角形，折一次得到更小的，矛盾。所以 √2 不是分数。',by:'最小数原理',
+       w:'少了这一步，你只是折了很多次。“折了一万次都没出问题”不是证明；要先取最小的那个，再造出一个更小的，才构成矛盾。'}
+    ]},
+  fin:{say:'我认输。可第一关那些分数，明明那么接近……',
+    pick:'把第一关里那些“差一点”的分数，放进折纸机器看看。选一个：',
+    degen:'退化了，再也折不动',arrow:'↓ 折一次：(2'+V('q')+' − '+V('p')+', '+V('p')+' − '+V('q')+')',
+    p1:'近似分数的 '+V('p')+'² − 2'+V('q')+'² 是 ±1，每折一次变一次号，最后落到 (1, 1)，再折就退化成 (1, 0)：这台机器有终点。真正的解 '+V('p')+'² − 2'+V('q')+'² = 0，折完还是 0，永远停不下来，这正是矛盾所在。',
+    p2:'倒过来走，('+V('p')+', '+V('q')+') → ('+V('p')+' + 2'+V('q')+', '+V('p')+' + '+V('q')+')，从 (1, 1) 出发，就能生成全部这些近似分数：3/2、7/5、17/12、41/29、99/70、239/169……它们正是 Pell 方程 '+V('p')+'² − 2'+V('q')+'² = ±1 的解。第一关里他递给你的，其实是这台机器倒着走出来的轨迹。',
+    expT:'给学过代数数论的人',
+    exp:'折一次，就是在 ℤ[√2] 里乘以单位 √2 − 1：('+V('p')+' + '+V('q')+'√2)(√2 − 1) = (2'+V('q')+' − '+V('p')+') + ('+V('p')+' − '+V('q')+')√2。它的范数是 −1，所以 '+V('p')+'² − 2'+V('q')+'² 每折一次变号；近似分数来自 1 + √2 的幂。折纸证明说的其实是：ℤ[√2] 里没有范数为 0 的非零元。',
+    readT:'读证明，也是一场对弈',
+    read:'一篇写好的证明像一份棋谱：作者把预料到的追问都提前应了。读的时候，在每一步问一句“如果对手不这么下呢”，就是在打谱。“显然”两个字，是作者押的注：他赌你不会在这里追问。',
+    credit:'几何证明取自 Tom M. Apostol, “Irrationality of the square root of two: a geometric proof”, The American Mathematical Monthly, 2000。'}
+},
+en:{
+  title:'The √2 duel',
+  card:'Check his fractions, fold a paper triangle, survive his questions: the diagonal and the side of a square have no common measure.',
+  sub:'The skeptic insists there are positive integers '+V('p')+', '+V('q')+' with <span class="nw">'+V('p')+'² = 2'+V('q')+'²</span>. Your job is to make him give up.',
+  nav:['Prologue','Level 1 · So close','Level 2 · Folding','Level 3 · Questions','Finale'],
+  pro:{say:'The diagonal of a unit square and its side can surely be measured with the same ruler. In other words, the diagonal is exactly '+V('p')+'/'+V('q')+' times the side.',
+    figAria:'The side measures exactly 5 units; the diagonal goes past the 7th mark with a little left over',figTop:'After 7 marks, 0.07 is left over',figSide:'Side: exactly 5 units',figDiag:'Diagonal: a bit over 7 units',
+    rules:['He makes a claim, you answer. Every level asks you to compute and fold with your own hands.','Have pen and paper ready, and a sheet of paper you can fold.','Level 1 checks his fractions, Level 2 finds a move that always wins, Level 3 answers his questions.'],
+    go:'Start Level 1'},
+  l1:{says:['This one surely works: ','That one was just a little off. How about this: ','Getting closer, right? This one: ','Another one: ','This time for real: '],
+    inst:'Work out '+V('p')+'² and 2'+V('q')+'² with pen and paper, and enter them. No calculator, please.',
+    check:'Check',hint:'Give me a hint',reveal:'Show me the answer',
+    empty:'Fill in both numbers first.',nonnum:'Digits only, please.',
+    bothBad:'Both are wrong. Try again.',pBad:V('p')+'² is wrong. Try again.',qBad:'2'+V('q')+'² is wrong. Try again.',
+    ok:(a,b,d)=>'Both right. '+a+' − '+b+' = '+d+': so close, but not equal.',
+    next:'He has another one',last:'Any more?',
+    hintQ:'2'+V('q')+'²: first compute ',hintQ2:', then double it',filled:'Filled in. Press “Check”, and try the next one yourself.',
+    endSay:'…Fine. Next: 239/169. And then 577/408. I have infinitely many of these.',
+    end:'Refuting them one at a time will never end: he has infinitely many fractions. To win, you need a move that works <b>no matter which</b> '+V('p')+', '+V('q')+' he holds.',
+    toL2:'Go to Level 2 and find that move',skip:'Skip to Level 2',ladderAria:'Checked fractions compared with the decimals of √2'},
+  l2:{say:'I won’t tell you the numbers. All I’ll say is: I have positive integers '+V('p')+', '+V('q')+' with <span class="nw">'+V('p')+'² = 2'+V('q')+'²</span>.',
+    intro:'<span class="nw">'+V('p')+'² = 2'+V('q')+'²</span> is the same as <span class="nw">'+V('q')+'² + '+V('q')+'² = '+V('p')+'²</span>. So he is really claiming: there is an isosceles right triangle with legs '+V('q')+' and hypotenuse '+V('p')+', all three sides whole numbers. Cut out such a triangle and fold along.',
+    svgAria:'Isosceles right triangle ABC with the right angle at C, to be folded along the bisector of angle A',
+    fold0:'Fold the leg '+V('AC')+' along the bisector of ∠'+V('A')+' onto the hypotenuse '+V('AB')+'. If you have paper, really fold it.',
+    foldBtn:'Fold',
+    q:[
+      {q:'After folding, '+V('AD')+' is the old '+V('AC')+', of length '+V('q')+'. So what is '+V('DB')+'?',o:[V('q'),V('p')+' − '+V('q'),'2'+V('q')+' − '+V('p'),V('p')+' ÷ 2'],a:1,
+       y:'Right: '+V('DB')+' = '+V('AB')+' − '+V('AD')+' = '+V('p')+' − '+V('q')+'. This step turns folding into arithmetic: for the first time, a side of the new triangle is written in terms of '+V('p')+' and '+V('q')+'.',
+       n:'Look at the two pieces into which the point '+V('D')+' splits the hypotenuse '+V('AB')+' (length '+V('p')+').'},
+      {q:'∠'+V('B')+' = 45° and ∠'+V('BDE')+' = 90°, so the small triangle '+V('BDE')+' is isosceles: '+V('DE')+' = '+V('DB')+' = '+V('p')+' − '+V('q')+'. The fold also gives '+V('CE')+' = '+V('DE')+'. So what is the hypotenuse '+V('EB')+'?',o:[V('p')+' − '+V('q'),V('q')+' − '+V('p'),'2'+V('q')+' − '+V('p'),V('p')+' − 2'+V('q')],a:2,
+       y:'Right: '+V('EB')+' = '+V('CB')+' − '+V('CE')+' = '+V('q')+' − ('+V('p')+' − '+V('q')+') = 2'+V('q')+' − '+V('p')+'. All three sides of the new triangle come from adding and subtracting '+V('p')+' and '+V('q')+', so they are all whole numbers.',
+       n:V('EB')+' is what is left of '+V('CB')+' after removing '+V('CE')+'. '+V('CB')+' = '+V('q')+' and '+V('CE')+' = '+V('p')+' − '+V('q')+'.'}
+    ],
+    sum1:'The small triangle '+V('BDE')+' has legs '+V('p')+' − '+V('q')+' and hypotenuse 2'+V('q')+' − '+V('p')+'. It is again an isosceles right triangle with whole-number sides, and it is smaller than the original.',
+    sum2:'In other words, you have turned his pair ('+V('p')+', '+V('q')+') into a smaller pair (2'+V('q')+' − '+V('p')+', '+V('p')+' − '+V('q')+') that also satisfies '+V('p')+'² = 2'+V('q')+'². So do the same thing again.',
+    sumBtn:'Fold the small triangle again',
+    folded:(n,chain)=>'Folded '+n+(n===1?' time':' times')+'. The legs that appeared: '+chain+', every one a positive integer.',
+    concl:'This machine can keep folding forever. Each fold makes the sides smaller, yet they stay positive integers. But positive integers cannot keep getting smaller forever. So the pair '+V('p')+', '+V('q')+' he claims to hold does not exist: √2 is not a fraction.',
+    again:'Fold again',toL3:'He objects: go to Level 3',limit:'Beyond this, the screen runs out of precision. Mathematically, the machine never stops.'},
+  l3:{open:'Nice folding. But I am not convinced: what justifies each step? I will ask, one at a time.',
+    levels:[{t:'Classmate',d:'Questions two steps and nods if it sounds fine.'},{t:'Referee',d:'Questions four steps. “Obviously” is not a reason.'},{t:'Lean',d:'Questions all six, down to why the descent must stop. Winning here unlocks the full proof review.'}],
+    leanNote:'The real Lean would ask even more, such as the difference between integers and positive integers, or why the base angles of an isosceles triangle are equal. This is only a simulation.',
+    qs:[
+      {lv:3,q:'From '+V('p')+'² = 2'+V('q')+'² to “there is such a triangle”: what did you use?',o:[
+        ['Because √2 is irrational.','That is exactly what we are trying to prove. You are going in circles.'],
+        ['The converse of the Pythagorean theorem: the sides '+V('q')+', '+V('q')+', '+V('p')+' satisfy '+V('q')+'² + '+V('q')+'² = '+V('p')+'², so such a triangle exists, with a right angle at '+V('C')+'.',''],
+        ['Just draw any isosceles right triangle.','Why would the hypotenuse of a random drawing be exactly the whole number '+V('p')+'?']]},
+      {lv:1,q:'Why is the small folded triangle again an isosceles right triangle?',o:[
+        ['It looks like one.','Looking like one does not count. If I draw it a little crooked, can you still tell?'],
+        ['It was folded out of an isosceles right triangle, so of course it is.','Folding can produce all sorts of shapes. Say exactly which angles.'],
+        ['After the fold, ∠'+V('ADE')+' is the old ∠'+V('ACE')+', a right angle, so ∠'+V('BDE')+' is a right angle too; ∠'+V('B')+' was 45°, so the remaining angle is 45° as well.','']]},
+      {lv:2,q:V('CE')+' = '+V('DE')+': why?',o:[
+        ['The crease is the bisector of ∠'+V('A')+', and the fold sends '+V('C')+' to '+V('D')+', so '+V('C')+' and '+V('D')+' are mirror images across the crease. '+V('E')+' lies on the crease, so '+V('EC')+' = '+V('ED')+'.',''],
+        [V('E')+' is the midpoint of '+V('BC')+'.','Work it out: '+V('CE')+' = '+V('p')+' − '+V('q')+' and '+V('BC')+' = '+V('q')+'. Is '+V('p')+' − '+V('q')+' half of '+V('q')+'?'],
+        ['Obviously.','“Obviously” is the author betting that the reader won’t ask. I am asking.']]},
+      {lv:1,q:'Why are the new side lengths '+V('p')+' − '+V('q')+' and 2'+V('q')+' − '+V('p')+' still whole numbers?',o:[
+        ['Because folding does not change lengths.','The segment 2'+V('q')+' − '+V('p')+' is not a side of the original triangle at all. You have to compute it from '+V('p')+' and '+V('q')+'.'],
+        ['Because '+V('p')+' and '+V('q')+' are even.','Who said they are even? That belongs to a different proof.'],
+        ['An integer minus an integer is an integer.','']]},
+      {lv:2,q:'Is the new triangle really smaller? Why is 0 &lt; '+V('p')+' − '+V('q')+' &lt; '+V('q')+'?',o:[
+        ['From '+V('p')+'² = 2'+V('q')+'² we get '+V('q')+'² &lt; '+V('p')+'² &lt; 4'+V('q')+'², so '+V('q')+' &lt; '+V('p')+' &lt; 2'+V('q')+'.',''],
+        ['Because it is smaller in the picture.','The picture is one example. I want a reason that works for every '+V('p')+', '+V('q')+' with '+V('p')+'² = 2'+V('q')+'².'],
+        ['Because '+V('p')+' is bigger than '+V('q')+'.','That only shows '+V('p')+' − '+V('q')+' &gt; 0. What about '+V('p')+' − '+V('q')+' &lt; '+V('q')+'?']]},
+      {lv:3,q:'“Positive integers cannot keep getting smaller forever.” How do you make that rigorous?',o:[
+        ['I folded many times and nothing went wrong, so nothing will.','Ten thousand folds are still only ten thousand examples.'],
+        ['Once the triangle is tiny, you can’t fold it any more.','Paper stops folding. Mathematical triangles don’t.'],
+        ['The least number principle: among all such pairs, take the one with the smallest '+V('q')+'; one fold gives a pair with a smaller '+V('q')+', a contradiction.','']]}
+    ],
+    steps:[
+      {s:'Suppose √2 = '+V('p')+'/'+V('q')+' with positive integers '+V('p')+', '+V('q')+'; that is, '+V('p')+'² = 2'+V('q')+'².',by:'proof by contradiction',
+       w:'Without “positive integers”, the descent at the end means nothing: real numbers can shrink forever, positive integers cannot. The whole proof leans on this.'},
+      {s:'There is an isosceles right triangle with legs '+V('q')+' and hypotenuse '+V('p')+'.',by:'the converse of the Pythagorean theorem',
+       w:'Without this, the folding happens on an arbitrary drawing. Only '+V('q')+'² + '+V('q')+'² = '+V('p')+'² guarantees that this triangle exists and has its right angle at '+V('C')+'.'},
+      {s:'Fold along the bisector of ∠'+V('A')+': '+V('C')+' lands on a point '+V('D')+' of the hypotenuse, with '+V('AD')+' = '+V('q')+'.',by:'folding preserves lengths',
+       w:'Without this, there is no new triangle. '+V('AD')+' = '+V('AC')+' is the key equation the fold provides; every later length is computed from it.'},
+      {s:V('CE')+' = '+V('DE')+' and ∠'+V('BDE')+' = 90°, so '+V('BDE')+' is an isosceles right triangle.',by:'symmetry across the crease; the angle sum of a triangle',
+       w:'Without this, you don’t know that the new triangle has the same shape, so the same move cannot be used again. “It looks like one” does not count: you need ∠'+V('ADE')+' = ∠'+V('ACE')+' = 90° and ∠'+V('B')+' = 45°.'},
+      {s:'The new triangle has sides '+V('p')+' − '+V('q')+' and 2'+V('q')+' − '+V('p')+', both whole numbers.',by:'integers are closed under addition and subtraction',
+       w:'Without this, the new sides might not be whole numbers, and the descent breaks. The segment 2'+V('q')+' − '+V('p')+' is not a side of the original triangle; it can only be computed from '+V('p')+' and '+V('q')+'.'},
+      {s:'0 &lt; '+V('p')+' − '+V('q')+' &lt; '+V('q')+': the new triangle is strictly smaller.',by:V('p')+'² = 2'+V('q')+'² gives '+V('q')+' &lt; '+V('p')+' &lt; 2'+V('q'),
+       w:'Without this, folding again and again might not shrink anything. And the reason must hold for every '+V('p')+', '+V('q')+' with '+V('p')+'² = 2'+V('q')+'², not just for the picture.'},
+      {s:'Take the triangle with the smallest '+V('q')+'; one fold produces a smaller one, a contradiction. So √2 is not a fraction.',by:'the least number principle',
+       w:'Without this, you have merely folded many times. “Ten thousand folds and nothing went wrong” is not a proof; you must first take the smallest one and then produce a smaller one.'}
+    ]},
+  fin:{say:'I give up. But those fractions in Level 1 were so close…',
+    pick:'Feed the “so close” fractions from Level 1 into the folding machine. Pick one:',
+    degen:'degenerate: no more folding',arrow:'↓ fold once: (2'+V('q')+' − '+V('p')+', '+V('p')+' − '+V('q')+')',
+    p1:'For the near misses, '+V('p')+'² − 2'+V('q')+'² is ±1 and flips sign at every fold; they end at (1, 1), and one more fold degenerates to (1, 0). The machine stops. A true solution would have '+V('p')+'² − 2'+V('q')+'² = 0, stay 0 after every fold, and never stop. That is the contradiction.',
+    p2:'Run it backwards, ('+V('p')+', '+V('q')+') → ('+V('p')+' + 2'+V('q')+', '+V('p')+' + '+V('q')+'), starting from (1, 1), and you generate all these near misses: 3/2, 7/5, 17/12, 41/29, 99/70, 239/169, … They are exactly the solutions of the Pell equation '+V('p')+'² − 2'+V('q')+'² = ±1. What he handed you in Level 1 was the folding machine’s path, run in reverse.',
+    expT:'For readers who know algebraic number theory',
+    exp:'One fold is multiplication by the unit √2 − 1 in ℤ[√2]: ('+V('p')+' + '+V('q')+'√2)(√2 − 1) = (2'+V('q')+' − '+V('p')+') + ('+V('p')+' − '+V('q')+')√2. Its norm is −1, so '+V('p')+'² − 2'+V('q')+'² flips sign at every fold, and the near misses come from powers of 1 + √2. The folding proof says precisely that ℤ[√2] has no nonzero element of norm 0.',
+    readT:'Reading a proof is also a duel',
+    read:'A well-written proof is like the record of a game: the author has already answered the objections they expected. When you read, ask at every step: “what if the opponent had played differently here?” “Obviously” is the author’s bet that you won’t question this step.',
+    credit:'The geometric proof is from Tom M. Apostol, “Irrationality of the square root of two: a geometric proof”, The American Mathematical Monthly, 2000.'}
+}};
+
+const PR={
+zh:{
+  title:'素数对弈',
+  card:'按定义判断、驳倒任何一张素数清单、接受追问：证明素数有无穷多个。',
+  sub:'怀疑者坚持说：素数只有有限多个，他手里有一张完整的清单。你的任务，是让他认输。',
+  nav:['开场','第一关 · 定义','第二关 · 清单','第三关 · 追问','终章'],
+  pro:{say:'素数只有有限多个。你看它们越来越稀，总有一天会用完。',
+    gridAria:'1 到 100 的数，素数标成蓝色',cap1:'1 到 100 里的素数，一共 25 个。',barsAria:'每一百个数里的素数个数',cap2:'每一百个数里有几个素数。越往后越少，这是他的“证据”。',
+    rules:['他出招，你应招。每一步都只按定义来判，不按印象。','准备好纸和笔。这一局的计算都不难，但要亲手做。','第一关弄清什么是素数，第二关破他的清单，第三关回答他的追问。'],
+    go:'开始第一关'},
+  l1:{defT:'定义 · 素数',defIntro:'一个整数 '+V('p')+' 叫作素数，如果它同时满足两条：',def:[V('p')+' &gt; 1；',V('p')+' 的正因子只有 1 和 '+V('p')+' 自己。'],
+    rounds:[
+      {say:'1 是素数。它只能被 1 整除，多干净。',q:'按定义，他错在哪一条？',o:[
+        ['第 1 条：1 不大于 1，所以 1 不是素数。',''],
+        ['第 2 条：1 的正因子不止两个。','1 的正因子只有一个，就是 1 自己。问题不在这一条。'],
+        ['1 太特殊了，不算。','“太特殊”不是理由。你得指出定义里哪一条不满足。']],
+       after:'定义为什么要把 1 排除在外？如果 1 也算素数，6 = 2 × 3 = 1 × 2 × 3 = 1 × 1 × 2 × 3……分解成素数的方式就不唯一了。定义是一种约定，为的是让后面的定理说得干净。'},
+      {say:'91 是素数。你看它多不像合数。',q:'要说明 91 不是素数，只要找到一个夹在 1 和 91 之间的因子。填一个：',hint:'试试 7。',
+       after:'91 = 7 × 13。一个因子就够了：第 2 条不满足。'},
+      {say:'57 总该是素数了吧。据说有人请格罗滕迪克举一个具体的素数，他说：“好，就 57。”',q:'找一个因子：',hint:'把各位数字加起来：5 + 7 = 12。这说明什么？',
+       after:'57 = 3 × 19。所以 57 有个外号，叫“格罗滕迪克素数”。'},
+      {say:'97 不是素数。',q:'这回反过来：要说明 97 是素数，就得排除所有可能的因子。点每个数，看 97 除以它余几。',
+       after:'97 是素数。注意这次和前两次不一样：说“不是素数”，找到一个因子就够；说“是素数”，要排除所有可能。前者是“存在”，后者是“对所有”。'},
+      {say:'2 不是素数。素数都是奇数。',q:'怎么回他？',o:[
+        ['2 是偶数里唯一的例外。','“例外”是你背下来的结论，不是理由。按定义检查。'],
+        ['2 的正因子只有 1 和 2，两条都满足，所以 2 是素数。',''],
+        ['因为 2 很小。','“小”在定义的哪一条里？']],
+       after:'“素数都是奇数”是印象，不是定义。判断只能拿定义来判。'}
+    ],
+    exAsk:'一个都不整除。可为什么试到 9 就够了？',
+    exq:[
+      ['因为 97 是两位数。','两位数的因子也可以是两位数，比如 91 = 7 × 13 里的 13。为什么这次不用试 13？'],
+      ['如果 97 = '+V('a')+' × '+V('b')+'，而 '+V('a')+'、'+V('b')+' 都至少是 10，那乘积至少是 100，比 97 大。所以只要 97 有因子，就一定有一个不超过 9。',''],
+      ['因为 10 以上的数都太大了。','“太大”得说清楚：大到什么程度，就不可能是因子？']],
+    ex2Ask:'再进一步：其实只试 2、3、5、7 就够了。为什么不用试 4、6、8、9？',
+    exq2:[
+      ['因为 4、6、8、9 都是偶数。','9 可不是偶数。'],
+      ['因为合数比素数大。','4 比 5 小。大小不是理由。'],
+      ['如果 4 整除 97，2 也就整除 97。一般地，一个数大于 1 的最小因子一定是素数，所以只要试素数。','']],
+    check:'检验',hint:'提示',
+    trivial:n=>'1 和 '+n+' 本来就是允许的因子，你要找的是夹在中间的。',tooBig:n=>'它的因子不会比 '+n+' 还大。',
+    notDiv:(n,d)=>n+' ÷ '+d+' = '+Math.floor(n/d)+' 余 '+(n%d)+'，'+d+' 不是它的因子。',
+    next:'他又说',last:'他还有话说吗',
+    endSay:'……行，你按定义来，我说不过你。',
+    sumT:'这一关的两条心得',
+    sum:['一、判断只看定义，不看印象。“素数都是奇数”“91 看着像素数”都是印象。','二、说一个数不是素数，找到一个因子就够了：这是“存在”。说一个数是素数，要排除所有可能的因子：这是“对所有”。两者的工作量完全不同。'],
+    toL2:'去第二关',skip:'跳过，直接去第二关'},
+  l2:{says:['好。那我告诉你：全部的素数，就是这三个。','刚才是我漏了。这次是完整的清单：','我能一直往清单里加。你每次都去翻、去找，找得过来吗？你得有一招，对任何清单都管用，哪怕你根本不知道清单上有什么。','先拿短的试试：2、3、5。','这回只有 3 和 5。','来个长一点的：','这次我不告诉你清单上有什么：'+V('p')+'₁, '+V('p')+'₂, …, '+V('p')+'ₖ。你的招还灵吗？'],
+    nameAsk:'说出一个不在这张清单上的素数：',check:'检验',
+    notGT1:'按定义第 1 条，素数要大于 1。',
+    nameNotPrime:(x,d)=>x+' 不是素数：'+x+' = '+d+' × '+(x/d)+'。',nameOnList:x=>x+' 就在他的清单上。',
+    nameOk:x=>x+' 是素数，不在清单上。',nameHow:'可你是怎么知道的？靠记性，还是靠一张更长的表？',
+    nameNext:['他改口了','他又改口了'],
+    introTxt:'这一招是：<b>把清单上的数全乘起来，再加 1</b>，叫它 '+V('N')+'。下面三局，看它灵不灵。',introBtn:'试试这一招',
+    computeN:e=>'算出 <span class="nw">'+V('N')+' = '+e+' + 1</span>：',checkN:'核对',
+    wrongN:'不对，再算一次。',stepwise:(s)=>'可以分步来：'+s+'，最后再加 1。',
+    nIs:(e,N)=>V('N')+' = '+e+' + 1 = <b>'+N+'</b>。',
+    remAsk:'它除以清单上的每个数，余数是多少？',remOpts:['0','1','不一定'],
+    rem0:'你算算：31 ÷ 2 余几？',rem2:'对这张清单，余数是确定的。算一算 31 分别除以 2、3、5。',
+    remWhy:'31 = 2 × 15 + 1 = 3 × 10 + 1 = 5 × 6 + 1。'+V('N')+' 比乘积多 1，所以除以清单上任何一个数都余 1：没有一个能整除 '+V('N')+'。',
+    chal16:'16 不是素数！你的招失灵了！',chalOpts:['……那我认输。','不慌：16 有素因子，而且它不在清单上。'],
+    chalNo:'别急着认输。'+V('N')+' 不是素数，又怎样？',
+    chalWhy:'为什么这样回：证明从来不需要 '+V('N')+' 是素数，只需要 '+V('N')+' 有一个素因子，而 '+V('N')+' 的任何素因子都不在清单上。',
+    chal30031:'30031，是素数吗？是的话算你赢。不是的话……',
+    factorAsk:N=>'说出 '+N+' 的一个素因子（它会在清单上吗？）：',hintBtn:'提示',
+    hint1:'√30031 不到 174，所以只要试到 173。清单上的素数除 30031 都余 1，不用试。从 17 开始只试素数：17、19、23、29、31、37、41、43、47、53……',hint2:'试试 59。',
+    fNotDiv:(N,x,on)=>N+' ÷ '+x+' = '+Math.floor(N/x)+' 余 '+(N%x)+'，'+x+' 不是它的因子。'+(on?'清单上的数除 '+V('N')+' 都余 1，这在意料之中。':''),
+    fSelf:(N,d)=>N+' 本身不是素数：'+N+' = '+d+' × '+(N/d)+'。你要找的是它的一个素因子。',
+    fNotPrime:(x,N,d)=>x+' 是 '+N+' 的因子，可它不是素数：'+x+' = '+d+' × '+(x/d)+'。按定义检查。',
+    lesson:{31:'31 是素数，不在清单上。这一局你赢了。',16:'2 不在清单上。'+V('N')+' 不必是素数，要的是它的一个素因子。',30031:'30031 = 59 × 509。'+V('N')+' 不是素数，可它的素因子 59 和 509 都不在清单上。'},
+    nextRound:'下一局',
+    build:[
+      {q:'你的第一步？',o:[
+        ['从清单里挑出最大的那个素数。','挑出来的数本来就在清单上。'],
+        ['令 '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1。',''],
+        ['去查一张素数表。','我的清单可能比任何一张表都长。']],
+       step:'令 '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1。',
+       why:'为什么选它：这个数只用清单本身就能造出来，不需要知道清单上具体有什么。清单上的每个素数都整除乘积，加上 1，恰好让它们全都“差一点”整除 '+V('N')+'。'},
+      {q:V('N')+' 和清单上的数是什么关系？',o:[
+        [V('N')+' 比所有 '+V('p')+'ᵢ 都大，所以 '+V('N')+' 是素数。','30031 刚刚告诉过你：不一定。'],
+        [V('N')+' 是每个 '+V('p')+'ᵢ 的倍数。','那是 '+V('N')+' − 1。'],
+        [V('N')+' 除以任何一个 '+V('p')+'ᵢ 都余 1，所以没有一个 '+V('p')+'ᵢ 整除 '+V('N')+'。','']],
+       step:V('N')+' 除以任何一个 '+V('p')+'ᵢ 都余 1，所以没有一个 '+V('p')+'ᵢ 整除 '+V('N')+'。',
+       why:'为什么选它：'+V('N')+' − 1 是每个 '+V('p')+'ᵢ 的倍数。要是某个 '+V('p')+'ᵢ 也整除 '+V('N')+'，它就整除两者之差 1，可素数大于 1。'},
+      {q:'接下来？',o:[
+        [V('N')+' &gt; 1，所以 '+V('N')+' 有一个素因子 '+V('q')+'。',''],
+        ['所以 '+V('N')+' 不在清单上，证毕。',V('N')+' 不一定是素数，“'+V('N')+' 不在清单上”说明不了什么。'],
+        ['所以 '+V('N')+' 是素数。','16 和 30031 都不是。']],
+       step:V('N')+' &gt; 1，所以 '+V('N')+' 有一个素因子 '+V('q')+'。',
+       why:'为什么选它：这里不能说“'+V('N')+' 是素数”（16 和 30031 都不是）。我们只需要 '+V('N')+' 有一个素因子，而它一定有：'+V('N')+' 大于 1 的最小因子就是素数。'},
+      {q:'最后一步？',o:[
+        [V('q')+' 一定比所有 '+V('p')+'ᵢ 都大。','不一定。{3, 5} 那一局，'+V('q')+' = 2，比 3 和 5 都小。'],
+        [V('q')+' 就是 '+V('N')+'。','30031 的素因子是 59，不是 30031。'],
+        [V('q')+' 不可能是任何一个 '+V('p')+'ᵢ，因为 '+V('p')+'ᵢ 都不整除 '+V('N')+'。所以 '+V('q')+' 是清单之外的素数。','']],
+       step:V('q')+' 不可能是任何一个 '+V('p')+'ᵢ，所以 '+V('q')+' 是清单之外的素数。他的清单不完整。',
+       why:'为什么选它：'+V('q')+' 整除 '+V('N')+'，而清单上的数都不整除 '+V('N')+'，所以 '+V('q')+' 不在清单上。注意 '+V('q')+' 不一定比清单上的数大，也不一定是 '+V('N')+' 本身。'}
+    ],
+    buildDone:'不管他交出哪一份有限清单，你都能指出一个漏掉的素数。所以素数不可能只有有限多个。',toL3:'他不服：去第三关'},
+  l3:{open:'招是好招。可我还没服：你每一步凭什么？我要一条一条地问。',
+    levels:[{t:'同学',d:'只追问两处，说得过去就点头。'},{t:'审稿人',d:'追问四处，“显然”不算理由。'},{t:'Lean',d:'六处全问，连空清单都不放过。通关后解锁完整的证明复盘。'}],
+    leanNote:'真正的 Lean 还会问：“整除”是怎么定义的，带余除法的余数为什么唯一……这里只是模拟。',
+    qs:[
+      {lv:1,q:V('N')+' = '+V('p')+'₁'+V('p')+'₂…'+V('p')+'ₖ + 1 一定是素数吗？',o:[
+        ['一定是，因为清单上没有数能整除它。','清单上的数不整除它，不等于任何数都不整除它。30031 = 59 × 509。'],
+        ['不一定，比如 2·3·5·7·11·13 + 1 = 30031 = 59 × 509。证明只需要 '+V('N')+' 有一个素因子。',''],
+        ['不一定，所以这个证明不成立。','证明从来没说 '+V('N')+' 是素数。回头看看，你用到的是哪一句。']]},
+      {lv:1,q:'凭什么清单上的素数都不整除 '+V('N')+'？',o:[
+        ['因为 '+V('N')+' 比它们都大。','大不等于不整除：30 比 5 大，5 照样整除 30。'],
+        ['因为 '+V('N')+' 是素数。','你又假设 '+V('N')+' 是素数了。'],
+        ['如果某个 '+V('p')+'ᵢ 整除 '+V('N')+'，它又整除乘积 '+V('p')+'₁…'+V('p')+'ₖ，就整除两者之差，也就是 1。','']]},
+      {lv:2,q:V('p')+'ᵢ 整除 1，为什么不可能？',o:[
+        ['因为 1 太小了。','“太小”不是理由。哪条定义说的？'],
+        ['素数按定义大于 1，而 1 的正因子只有 1。',''],
+        ['显然。','“显然”是作者在赌读者不会追问。我追问了。']]},
+      {lv:2,q:'凭什么 '+V('N')+' 一定有素因子？',o:[
+        ['取 '+V('N')+' 大于 1 的最小因子 '+V('d')+'。如果 '+V('d')+' 不是素数，它就有一个更小的、大于 1 的因子，那也是 '+V('N')+' 的因子，和 '+V('d')+' 最小矛盾。所以 '+V('d')+' 是素数。',''],
+        ['因为 '+V('N')+' 是偶数，2 是它的因子。','清单上有 2 的时候，'+V('N')+' 是奇数。'],
+        ['因为 '+V('N')+' 比清单上的素数都大。','大和有没有素因子，是两回事。']]},
+      {lv:3,q:'你证明了“任何有限清单都漏掉某个素数”。这为什么就是“素数有无穷多个”？',o:[
+        ['因为可以一直找下去。','“一直找下去”是一个过程，不是一个证明。“有限”到底是什么意思？'],
+        ['如果素数只有有限多个，就能把它们全部写进一张清单；可任何清单都漏掉了某个素数，矛盾。',''],
+        ['因为素数越往后越多。','恰恰相反，越往后越稀。开场那张图你看过的。']]},
+      {lv:3,q:'要是清单是空的呢？'+V('k')+' = 0 时，'+V('N')+' 是多少？',o:[
+        ['清单不可能是空的。','为什么不可能？我就说“素数一个也没有”。'],
+        ['那就没法乘，证明不适用。','再想想：一个数也不乘，乘积应该约定成几？'],
+        ['空乘积约定为 1，所以 '+V('N')+' = 2；它的素因子 2 不在空清单上，论证照样成立。','']]}
+    ],
+    steps:[
+      {s:'假设素数只有有限多个，把它们全部写进一张清单 '+V('p')+'₁, …, '+V('p')+'ₖ。',by:'有限集合可以列成清单',
+       w:'少了这一步，你只证明了“每张清单都漏掉某个素数”。怀疑者会问：这和“无穷多”有什么关系？“有限”必须落到一个能拿来操作的东西上，就是这张清单。'},
+      {s:'清单可以是空的：'+V('k')+' = 0 时，'+V('N')+' = 1 + 1 = 2。',by:'空乘积约定为 1',
+       w:'少了这一步，怀疑者会说“素数一个也没有”，你的论证就漏掉了这种情形。证明必须对每一张有限清单都成立，空清单也不例外；有了“空乘积等于 1”，它不用单独讨论。'},
+      {s:'令 '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1。',by:'欧几里得的构造',
+       w:'少了这一步，你只能凭记性或素数表，一张张清单地去找漏掉的素数。可他的清单可能比任何一张表都长。构造必须只用到清单本身。'},
+      {s:'没有一个 '+V('p')+'ᵢ 整除 '+V('N')+'。',by:'若 '+V('p')+'ᵢ 整除 '+V('N')+' 和 '+V('N')+' − 1，就整除 1',
+       w:'少了这一步，你只知道 '+V('N')+' 比清单上的数都大。可大不等于不被整除：30 比 5 大，5 照样整除 30。'},
+      {s:V('p')+'ᵢ 整除 1 是不可能的。',by:'素数的定义：'+V('p')+' &gt; 1',
+       w:'少了这一步，上一步就悬空了。要是允许 1 当素数，1 就会出现在清单上，而 1 整除一切，上一步当场失效。定义里“'+V('p')+' &gt; 1”这一条，就是在这里用上的。'},
+      {s:V('N')+' 有一个素因子 '+V('q')+'。',by:'最小的因子是素数（最小数原理）',
+       w:'少了这一步，你会忍不住说“'+V('N')+' 是素数”。可 30031 = 59 × 509。证明真正需要的只是 '+V('N')+' 有一个素因子，而这要靠“最小的因子是素数”来保证。'},
+      {s:V('q')+' 不在清单上：清单不完整，和假设矛盾。所以素数有无穷多个。',by:'第 4、5 步',
+       w:'少了这一步，前面的零件还散着：'+V('q')+' 整除 '+V('N')+'，清单上的数都不整除 '+V('N')+'，两句合起来才得出 '+V('q')+' 不在清单上。小心：'+V('q')+' 不一定比清单上的数大（{3, 5} 那一局 '+V('q')+' = 2），也不一定是 '+V('N')+' 本身（30031 那一局）。'}
+    ]},
+  fin:{say:'我认输。可我好奇：要是把你这一招一直做下去，会发生什么？',
+    intro:'从一张空清单出发。每一步：把清单上的数全乘起来再加 1，取它最小的素因子，添进清单。空清单的乘积约定为 1，所以第一步得到 2。前六步可以自己用纸笔算。',
+    run:'运行一步',reset:'清空重来',note:'较大的几项是预先算好的，页面会现场验证它们确实整除 '+V('N')+'。',
+    empty:'空清单',notStarted:'还没开始。按“运行一步”。',
+    exprEmpty:'空乘积 + 1',exprFirst:k=>'前 '+k+' 个数的乘积 + 1',
+    stepPrime:(k,e,ns)=>'第 '+k+' 步：'+V('N')+' = '+e+' = '+ns+'，它本身就是素数。',
+    stepComp:(k,e,ns,t,c)=>'第 '+k+' 步：'+V('N')+' = '+e+' = '+ns+' = '+t+' × '+c+'，最小的素因子是 '+t+'。',
+    stepBig:(k,e,len,t)=>'第 '+k+' 步：'+V('N')+' = '+e+'，是一个 '+len+' 位数，最小的素因子是 '+t+'（已验证整除）。',
+    more:'再往后，要分解的数越来越大，得靠专门的分解算法。',
+    openT:'一个至今没人知道答案的问题',
+    open:'这台机器每一步都吐出一个新素数，顺序却很古怪：5 到第 7 步才出现，11 要等到第 12 步。它会不会把所有素数都吐出来？Mullin 在 1963 年问了这个问题，至今没有答案。Shanks 根据启发式论证猜测：会。目前最小的、还不知道会不会出现的素数是 41。',
+    wiki:'Euclid–Mullin sequence（维基百科）',
+    expT:'给学过代数数论的人',
+    exp:'欧几里得这一招，能不能用来证明等差数列 '+V('a')+' mod '+V('m')+' 里有无穷多个素数？Schur（1912）证明：只要 '+V('a')+'² ≡ 1 (mod '+V('m')+')，就能构造这样的“欧几里得式”证明，比如 1 mod '+V('m')+' 可以用分圆多项式。Murty（1988）证明反过来也成立：只有这些剩余类可以，证明用到 Chebotarev 密度定理。其余的剩余类，只能走 Dirichlet 的解析路线。',
+    conrad:'Keith Conrad：Euclidean proofs of Dirichlet’s theorem',
+    exerT:'思考题',
+    exer:'形如 4'+V('k')+' + 3 的素数，也有无穷多个。试着改一改这一招：<span class="nw">'+V('N')+' = 4'+V('p')+'₁⋯'+V('p')+'ₖ − 1</span>。你还需要一个小事实：模 4 余 1 的数，乘起来还是模 4 余 1。',
+    ruleT:'定义是一本规则书',
+    rule:'定义是你和对手共同遵守的规则。公式背下来，你只会照着走；定义弄清楚了，你才知道哪一步合法、哪一步犯规。这一局里，“素数要大于 1”这一条，正是在“'+V('q')+' 整除 1 不可能”那一步被用上的。'}
+},
+en:{
+  title:'The primes duel',
+  card:'Judge by the definition, break any list of primes, survive his questions: there are infinitely many primes.',
+  sub:'The skeptic insists there are only finitely many primes, and that he holds the complete list. Your job is to make him give up.',
+  nav:['Prologue','Level 1 · Definition','Level 2 · The list','Level 3 · Questions','Finale'],
+  pro:{say:'There are only finitely many primes. Look how sparse they get; one day they will run out.',
+    gridAria:'The numbers 1 to 100, with the primes in blue',cap1:'The primes from 1 to 100: 25 of them.',barsAria:'Number of primes in each block of one hundred',cap2:'How many primes each hundred contains. Fewer and fewer: that is his “evidence”.',
+    rules:['He makes a claim, you answer. Every step is judged by the definition alone, not by impressions.','Have pen and paper ready. The arithmetic is easy, but do it by hand.','Level 1 pins down what a prime is, Level 2 breaks his list, Level 3 answers his questions.'],
+    go:'Start Level 1'},
+  l1:{defT:'Definition · prime',defIntro:'An integer '+V('p')+' is called prime if it satisfies both rules:',def:[V('p')+' &gt; 1;','the only positive divisors of '+V('p')+' are 1 and '+V('p')+' itself.'],
+    rounds:[
+      {say:'1 is prime. It is divisible only by 1. How clean.',q:'By the definition, where does he go wrong?',o:[
+        ['Rule 1: 1 is not greater than 1, so 1 is not prime.',''],
+        ['Rule 2: 1 has more than two positive divisors.','1 has exactly one positive divisor: 1 itself. The problem is not here.'],
+        ['1 is too special to count.','“Too special” is not a reason. Point to the rule that fails.']],
+       after:'Why does the definition exclude 1? If 1 counted as prime, then 6 = 2 × 3 = 1 × 2 × 3 = 1 × 1 × 2 × 3 = …, and factorization into primes would no longer be unique. A definition is a convention, chosen so that later theorems can be stated cleanly.'},
+      {say:'91 is prime. It doesn’t look composite at all.',q:'To show that 91 is not prime, you only need one divisor strictly between 1 and 91. Enter one:',hint:'Try 7.',
+       after:'91 = 7 × 13. One divisor is enough: rule 2 fails.'},
+      {say:'57 must be prime, surely. The story goes that when someone asked Grothendieck for a concrete prime, he said: “All right, take 57.”',q:'Find a divisor:',hint:'Add the digits: 5 + 7 = 12. What does that tell you?',
+       after:'57 = 3 × 19. That is why 57 is nicknamed the “Grothendieck prime”.'},
+      {say:'97 is not prime.',q:'Now the other way round: to show that 97 is prime, you have to rule out every possible divisor. Tap each number to see the remainder when 97 is divided by it.',
+       after:'97 is prime. Notice how this differs from the two rounds before: to show “not prime”, one divisor is enough; to show “prime”, you must rule out every possibility. The first is “there exists”, the second is “for all”.'},
+      {say:'2 is not prime. Primes are odd.',q:'How do you answer him?',o:[
+        ['2 is the one exception among even numbers.','“Exception” is a conclusion you memorized, not a reason. Check the definition.'],
+        ['The positive divisors of 2 are 1 and 2 only, so both rules hold: 2 is prime.',''],
+        ['Because 2 is small.','Which rule of the definition mentions “small”?']],
+       after:'“Primes are odd” is an impression, not the definition. Only the definition decides.'}
+    ],
+    exAsk:'None of them divides 97. But why is trying up to 9 enough?',
+    exq:[
+      ['Because 97 has two digits.','Two-digit numbers can have two-digit divisors, like the 13 in 91 = 7 × 13. Why don’t we need to try 13 this time?'],
+      ['If 97 = '+V('a')+' × '+V('b')+' with both '+V('a')+' and '+V('b')+' at least 10, the product is at least 100, which is more than 97. So if 97 has a divisor, it has one that is at most 9.',''],
+      ['Because numbers above 10 are too big.','“Too big” needs to be made precise: how big is too big to be a divisor?']],
+    ex2Ask:'One step further: trying just 2, 3, 5 and 7 is enough. Why can you skip 4, 6, 8 and 9?',
+    exq2:[
+      ['Because 4, 6, 8 and 9 are even.','9 is not even.'],
+      ['Because composite numbers are bigger than primes.','4 is smaller than 5. Size is not the reason.'],
+      ['If 4 divided 97, then 2 would too. In general, the smallest divisor greater than 1 of a number is always prime, so trying primes is enough.','']],
+    check:'Check',hint:'Hint',
+    trivial:n=>'1 and '+n+' are always allowed as divisors. You need one strictly in between.',tooBig:n=>'A divisor cannot be bigger than '+n+'.',
+    notDiv:(n,d)=>n+' ÷ '+d+' = '+Math.floor(n/d)+' remainder '+(n%d)+', so '+d+' is not a divisor.',
+    next:'He says something else',last:'Anything else?',
+    endSay:'…Fine. You go by the definition; I can’t argue with that.',
+    sumT:'Two lessons from this level',
+    sum:['One: decide by the definition, not by impressions. “Primes are odd” and “91 looks prime” are impressions.','Two: to show that a number is not prime, one divisor is enough. That is “there exists”. To show that it is prime, you must rule out every possible divisor. That is “for all”. The amount of work is completely different.'],
+    toL2:'Go to Level 2',skip:'Skip to Level 2'},
+  l2:{says:['Fine. Then I’ll tell you: these three are all the primes there are.','I missed some. This is the complete list:','I can keep adding to the list. Will you keep looking things up? You need a move that works against any list, even when you don’t know what is on it.','Let’s start short: 2, 3, 5.','This time just 3 and 5.','Now a longer one:','This time I won’t tell you what is on the list: '+V('p')+'₁, '+V('p')+'₂, …, '+V('p')+'ₖ. Does your move still work?'],
+    nameAsk:'Name a prime that is not on this list:',check:'Check',
+    notGT1:'By rule 1, a prime must be greater than 1.',
+    nameNotPrime:(x,d)=>x+' is not prime: '+x+' = '+d+' × '+(x/d)+'.',nameOnList:x=>x+' is on his list.',
+    nameOk:x=>x+' is prime and not on the list.',nameHow:' But how did you know? From memory, or from a longer table?',
+    nameNext:['He changes his story','He changes it again'],
+    introTxt:'The move: <b>multiply all the numbers on the list, then add 1</b>. Call the result '+V('N')+'. Let’s see whether it works in the next three rounds.',introBtn:'Try the move',
+    computeN:e=>'Compute <span class="nw">'+V('N')+' = '+e+' + 1</span>:',checkN:'Check',
+    wrongN:'Not right. Try again.',stepwise:(s)=>' Go step by step: '+s+', then add 1.',
+    nIs:(e,N)=>V('N')+' = '+e+' + 1 = <b>'+N+'</b>.',
+    remAsk:'What is the remainder when '+V('N')+' is divided by each number on the list?',remOpts:['0','1','It depends'],
+    rem0:'Work it out: what is the remainder of 31 ÷ 2?',rem2:'For this list the remainders are fixed. Divide 31 by 2, 3 and 5.',
+    remWhy:'31 = 2 × 15 + 1 = 3 × 10 + 1 = 5 × 6 + 1. '+V('N')+' is one more than the product, so dividing by any number on the list leaves remainder 1: none of them divides '+V('N')+'.',
+    chal16:'16 isn’t prime! Your move failed!',chalOpts:['…Then I give up.','No panic: 16 has a prime factor, and it is not on the list.'],
+    chalNo:'Don’t give up so fast. So '+V('N')+' isn’t prime. So what?',
+    chalWhy:'Why this answer: the proof never needs '+V('N')+' to be prime. It only needs '+V('N')+' to have a prime factor, and no prime factor of '+V('N')+' is on the list.',
+    chal30031:'30031: is it prime? If so, you win. If not…',
+    factorAsk:N=>'Name a prime factor of '+N+'. Will it be on the list?',hintBtn:'Hint',
+    hint1:'√30031 is less than 174, so you only need to try divisors up to 173. The primes on the list leave remainder 1, so skip them. Start at 17 and try only primes: 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, …',hint2:'Try 59.',
+    fNotDiv:(N,x,on)=>N+' ÷ '+x+' = '+Math.floor(N/x)+' remainder '+(N%x)+', so '+x+' is not a factor.'+(on?' Every number on the list leaves remainder 1, as expected.':''),
+    fSelf:(N,d)=>N+' itself is not prime: '+N+' = '+d+' × '+(N/d)+'. You need one of its prime factors.',
+    fNotPrime:(x,N,d)=>x+' divides '+N+', but it is not prime: '+x+' = '+d+' × '+(x/d)+'. Check the definition.',
+    lesson:{31:'31 is prime and not on the list. You win this round.',16:'2 is not on the list. '+V('N')+' doesn’t have to be prime; what you need is one of its prime factors.',30031:'30031 = 59 × 509. '+V('N')+' is not prime, but its prime factors 59 and 509 are both missing from the list.'},
+    nextRound:'Next round',
+    build:[
+      {q:'Your first step?',o:[
+        ['Pick the largest prime on the list.','Whatever you pick is on the list already.'],
+        ['Let '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1.',''],
+        ['Look it up in a table of primes.','My list may be longer than any table.']],
+       step:'Let '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1.',
+       why:'Why this one: the number is built from the list alone, without knowing what is on it. Every prime on the list divides the product, and adding 1 makes each of them just miss '+V('N')+'.'},
+      {q:'How is '+V('N')+' related to the numbers on the list?',o:[
+        [V('N')+' is bigger than every '+V('p')+'ᵢ, so '+V('N')+' is prime.','30031 just told you: not necessarily.'],
+        [V('N')+' is a multiple of every '+V('p')+'ᵢ.','That is '+V('N')+' − 1.'],
+        ['Dividing '+V('N')+' by any '+V('p')+'ᵢ leaves remainder 1, so no '+V('p')+'ᵢ divides '+V('N')+'.','']],
+       step:'Dividing '+V('N')+' by any '+V('p')+'ᵢ leaves remainder 1, so no '+V('p')+'ᵢ divides '+V('N')+'.',
+       why:'Why this one: '+V('N')+' − 1 is a multiple of every '+V('p')+'ᵢ. If some '+V('p')+'ᵢ also divided '+V('N')+', it would divide the difference, which is 1, but a prime is greater than 1.'},
+      {q:'Next?',o:[
+        [V('N')+' &gt; 1, so '+V('N')+' has a prime factor '+V('q')+'.',''],
+        ['So '+V('N')+' is not on the list. Done.',V('N')+' need not be prime, so “'+V('N')+' is not on the list” proves nothing.'],
+        ['So '+V('N')+' is prime.','Neither 16 nor 30031 is.']],
+       step:V('N')+' &gt; 1, so '+V('N')+' has a prime factor '+V('q')+'.',
+       why:'Why this one: we cannot say “'+V('N')+' is prime” (16 and 30031 are not). We only need one prime factor, and there always is one: the smallest divisor of '+V('N')+' greater than 1 is prime.'},
+      {q:'Last step?',o:[
+        [V('q')+' must be bigger than every '+V('p')+'ᵢ.','Not necessarily. In the {3, 5} round, '+V('q')+' = 2, smaller than both 3 and 5.'],
+        [V('q')+' is '+V('N')+' itself.','The prime factor of 30031 is 59, not 30031.'],
+        [V('q')+' cannot be any '+V('p')+'ᵢ, because no '+V('p')+'ᵢ divides '+V('N')+'. So '+V('q')+' is a prime missing from the list.','']],
+       step:V('q')+' cannot be any '+V('p')+'ᵢ, so '+V('q')+' is a prime missing from the list. His list is incomplete.',
+       why:'Why this one: '+V('q')+' divides '+V('N')+', and nothing on the list divides '+V('N')+', so '+V('q')+' is missing from the list. Note that '+V('q')+' need not be bigger than the numbers on the list, and need not be '+V('N')+' itself.'}
+    ],
+    buildDone:'Whatever finite list he hands you, you can point to a prime missing from it. So there cannot be only finitely many primes.',toL3:'He objects: go to Level 3'},
+  l3:{open:'Nice move. But I am not convinced: what justifies each step? I will ask, one at a time.',
+    levels:[{t:'Classmate',d:'Questions two steps and nods if it sounds fine.'},{t:'Referee',d:'Questions four steps. “Obviously” is not a reason.'},{t:'Lean',d:'Questions all six, the empty list included. Winning here unlocks the full proof review.'}],
+    leanNote:'The real Lean would ask even more: how “divides” is defined, why the remainder in division is unique, and so on. This is only a simulation.',
+    qs:[
+      {lv:1,q:'Is '+V('N')+' = '+V('p')+'₁'+V('p')+'₂…'+V('p')+'ₖ + 1 always prime?',o:[
+        ['Always, because nothing on the list divides it.','Nothing on the list divides it; that doesn’t mean nothing divides it. 30031 = 59 × 509.'],
+        ['Not always: 2·3·5·7·11·13 + 1 = 30031 = 59 × 509. The proof only needs '+V('N')+' to have a prime factor.',''],
+        ['Not always, so the proof fails.','The proof never claimed that '+V('N')+' is prime. Look again at what you actually used.']]},
+      {lv:1,q:'Why does no prime on the list divide '+V('N')+'?',o:[
+        ['Because '+V('N')+' is bigger than all of them.','Bigger doesn’t mean not divisible: 30 is bigger than 5, and 5 divides 30.'],
+        ['Because '+V('N')+' is prime.','You are assuming '+V('N')+' is prime again.'],
+        ['If some '+V('p')+'ᵢ divided '+V('N')+', it would also divide the product '+V('p')+'₁…'+V('p')+'ₖ, hence their difference, which is 1.','']]},
+      {lv:2,q:'Why is it impossible for '+V('p')+'ᵢ to divide 1?',o:[
+        ['Because 1 is too small.','“Too small” is not a reason. Which definition says so?'],
+        ['By definition a prime is greater than 1, and the only positive divisor of 1 is 1.',''],
+        ['Obviously.','“Obviously” is the author betting that the reader won’t ask. I am asking.']]},
+      {lv:2,q:'Why must '+V('N')+' have a prime factor?',o:[
+        ['Take the smallest divisor '+V('d')+' of '+V('N')+' greater than 1. If '+V('d')+' were not prime, it would have a smaller divisor greater than 1, which would also divide '+V('N')+', contradicting the choice of '+V('d')+'. So '+V('d')+' is prime.',''],
+        ['Because '+V('N')+' is even, so 2 divides it.','When 2 is on the list, '+V('N')+' is odd.'],
+        ['Because '+V('N')+' is bigger than every prime on the list.','Being big and having a prime factor are different things.']]},
+      {lv:3,q:'You proved “every finite list misses some prime”. Why does that mean “there are infinitely many primes”?',o:[
+        ['Because you can keep searching forever.','“Keep searching” is a process, not a proof. What exactly does “finite” mean?'],
+        ['If there were only finitely many primes, they could all be written on one list; but every list misses some prime, a contradiction.',''],
+        ['Because primes get more frequent further out.','Quite the opposite: they get sparser. You saw the chart in the prologue.']]},
+      {lv:3,q:'What if the list is empty? When '+V('k')+' = 0, what is '+V('N')+'?',o:[
+        ['The list can’t be empty.','Why not? I claim “there are no primes at all”.'],
+        ['Then there is nothing to multiply, so the proof doesn’t apply.','Think again: if you multiply no numbers at all, what should the product be?'],
+        ['The empty product is 1 by convention, so '+V('N')+' = 2; its prime factor 2 is not on the empty list, and the argument still works.','']]}
+    ],
+    steps:[
+      {s:'Suppose there are only finitely many primes, and write them all on one list '+V('p')+'₁, …, '+V('p')+'ₖ.',by:'a finite set can be listed',
+       w:'Without this, you have only shown “every list misses some prime”. The skeptic will ask what that has to do with “infinitely many”. “Finite” has to become something you can work with: this list.'},
+      {s:'The list may be empty: when '+V('k')+' = 0, '+V('N')+' = 1 + 1 = 2.',by:'the empty product is 1',
+       w:'Without this, the skeptic can say “there are no primes at all”, and your argument misses that case. The proof must work for every finite list, the empty one included; with “the empty product is 1”, it needs no separate treatment.'},
+      {s:'Let '+V('N')+' = '+V('p')+'₁ × '+V('p')+'₂ × … × '+V('p')+'ₖ + 1.',by:'Euclid’s construction',
+       w:'Without this, you can only hunt for missing primes list by list, from memory or a table. But his list may be longer than any table. The construction must use nothing but the list itself.'},
+      {s:'No '+V('p')+'ᵢ divides '+V('N')+'.',by:'if '+V('p')+'ᵢ divides both '+V('N')+' and '+V('N')+' − 1, it divides 1',
+       w:'Without this, all you know is that '+V('N')+' is bigger than the numbers on the list. But bigger does not mean not divisible: 30 is bigger than 5, and 5 divides 30.'},
+      {s:'It is impossible for '+V('p')+'ᵢ to divide 1.',by:'the definition of a prime: '+V('p')+' &gt; 1',
+       w:'Without this, the previous step hangs in the air. If 1 were allowed as a prime, it would appear on the list, and since 1 divides everything, the previous step would fail on the spot. This is exactly where the clause “'+V('p')+' &gt; 1” of the definition is used.'},
+      {s:V('N')+' has a prime factor '+V('q')+'.',by:'the smallest divisor greater than 1 is prime (least number principle)',
+       w:'Without this, you will be tempted to say “'+V('N')+' is prime”. But 30031 = 59 × 509. What the proof really needs is that '+V('N')+' has a prime factor, and that is guaranteed by “the smallest divisor is prime”.'},
+      {s:V('q')+' is not on the list: the list is incomplete, contradicting the assumption. So there are infinitely many primes.',by:'steps 4 and 5',
+       w:'Without this, the pieces are still lying around: '+V('q')+' divides '+V('N')+', and nothing on the list divides '+V('N')+'; only together do they show that '+V('q')+' is missing. Careful: '+V('q')+' need not be bigger than the numbers on the list ({3, 5} gave '+V('q')+' = 2), and need not be '+V('N')+' itself (as with 30031).'}
+    ]},
+  fin:{say:'I give up. But I’m curious: what happens if you keep applying your move?',
+    intro:'Start with an empty list. At each step, multiply everything on the list, add 1, and put the smallest prime factor of the result on the list. The empty product is 1 by convention, so the first step gives 2. Try the first six steps with pen and paper.',
+    run:'Run one step',reset:'Clear and restart',note:'The larger terms were computed in advance; the page checks live that each one really divides '+V('N')+'.',
+    empty:'empty list',notStarted:'Not started yet. Press “Run one step”.',
+    exprEmpty:'empty product + 1',exprFirst:k=>'the product of the first '+k+' terms + 1',
+    stepPrime:(k,e,ns)=>'Step '+k+': '+V('N')+' = '+e+' = '+ns+', which is itself prime.',
+    stepComp:(k,e,ns,t,c)=>'Step '+k+': '+V('N')+' = '+e+' = '+ns+' = '+t+' × '+c+'; the smallest prime factor is '+t+'.',
+    stepBig:(k,e,len,t)=>'Step '+k+': '+V('N')+' = '+e+' is a '+len+'-digit number; its smallest prime factor is '+t+' (divisibility checked).',
+    more:'Beyond this, the numbers to factor get much larger and need specialized factoring algorithms.',
+    openT:'A question nobody can answer yet',
+    open:'Every step of this machine produces a new prime, but in a strange order: 5 only appears at step 7, and 11 at step 12. Does every prime eventually appear? Mullin asked this in 1963, and it is still unanswered. Shanks conjectured, on heuristic grounds, that the answer is yes. The smallest prime not yet known to appear is 41.',
+    wiki:'Euclid–Mullin sequence (Wikipedia)',
+    expT:'For readers who know algebraic number theory',
+    exp:'Can Euclid’s move show that an arithmetic progression '+V('a')+' mod '+V('m')+' contains infinitely many primes? Schur (1912) showed that whenever '+V('a')+'² ≡ 1 (mod '+V('m')+'), such a “Euclidean” proof can be built; for 1 mod '+V('m')+', cyclotomic polynomials do the job. Murty (1988) proved the converse: these are the only residue classes for which it works, using the Chebotarev density theorem. For the others, there is only Dirichlet’s analytic route.',
+    conrad:'Keith Conrad: Euclidean proofs of Dirichlet’s theorem',
+    exerT:'Exercise',
+    exer:'There are also infinitely many primes of the form 4'+V('k')+' + 3. Try adapting the move: <span class="nw">'+V('N')+' = 4'+V('p')+'₁⋯'+V('p')+'ₖ − 1</span>. You will need one small fact: a product of numbers that are 1 mod 4 is again 1 mod 4.',
+    ruleT:'A definition is a rulebook',
+    rule:'A definition is the set of rules that you and your opponent both play by. If you only memorize formulas, you can only follow them; once the definition is clear, you know which moves are legal and which are fouls. In this game, the clause “a prime is greater than 1” is used exactly in the step “'+V('q')+' cannot divide 1”.'}
+}};
+/* ===================== END OF CONTENT ===================== */
+
+const U=()=>UI[LANG],Q=()=>SQ[LANG],R=()=>PR[LANG];
+const SUBS='₀₁₂₃₄₅₆₇₈₉';
+const sub=n=>String(n).split('').map(c=>SUBS[+c]).join('');
+const pen=s=>'<div class="pen">'+s+'</div>',okl=s=>'<div class="okline">'+s+'</div>';
+const opts=(a,key,ok)=>'<div class="opts">'+a.map((o,i)=>'<button class="opt'+(ok&&!o[1]?' ok':'')+'" data-'+key+'="'+i+'">'+o[0]+'</button>').join('')+'</div>';
+const form=(id,label,hint)=>'<form class="inl" novalidate><input id="'+id+'" inputmode="numeric" autocomplete="off" aria-label="'+label+'"><button class="btn" type="submit">'+label+'</button>'+(hint?'<button class="btn ghost" type="button" data-hint="1">'+hint+'</button>':'')+'</form>';
+const say=h=>'<div class="row"><svg class="sk" viewBox="0 0 64 64" aria-hidden="true"><use href="#sk"/></svg><div class="say">'+h+'</div></div>';
+function isPrime(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
+function spf(n){for(let d=2;d*d<=n;d++)if(n%d===0)return d;return n;}
+function readInt(el){const r=(el?el.value:'').replace(/[\s,，]/g,'');if(!r)return {e:'empty'};if(!/^\d+$/.test(r))return {e:'nonnum'};return {n:+r};}
+function setFb(id,h){const e=$(id);if(e)e.innerHTML=h;}
+
+/* ---------- state and routing ---------- */
+const freshSq=()=>({s:0,l1:{i:0,done:0,hint:0,ok:false},l2:{n:0,step:0,ans:false},l3:{lvl:2,q:-1,wrong:0,fin:false,ans:false},l4:{pick:4}});
+const freshPr=()=>({s:0,d1:{i:0,ok:false,t:[],e1:false},l2:{r:0,ph:0,ok:false,h:0,b:0,bw:false,msg:'',why:''},l3:{lvl:2,q:-1,wrong:0,fin:false,ans:false},l4:{k:0}});
+const S={sq:freshSq(),pr:freshPr()};
+let G=null,busy=false,VB=[0,0,320,280];
+
+function route(){const h=location.hash.slice(1);G=h==='sqrt2'?'sq':h==='primes'?'pr':null;render();scrollTo(0,0);}
+function render(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  if(G)renderGame();else renderHome();
+}
+function miniSquare(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="10" width="72" height="72" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><line x1="14" y1="82" x2="86" y2="10" stroke="var(--blue)" stroke-width="3"/><g stroke="var(--ink)" stroke-width="1.6"><line x1="14" y1="84" x2="14" y2="90"/><line x1="28.4" y1="84" x2="28.4" y2="90"/><line x1="42.8" y1="84" x2="42.8" y2="90"/><line x1="57.2" y1="84" x2="57.2" y2="90"/><line x1="71.6" y1="84" x2="71.6" y2="90"/><line x1="86" y1="84" x2="86" y2="90"/></g><circle cx="85" cy="11" r="6" fill="none" stroke="var(--red)" stroke-width="2"/></svg>';}
+function miniPrimes(){let h='<svg viewBox="0 0 96 96" aria-hidden="true">';for(let n=1;n<=25;n++){const x=6+((n-1)%5)*18,y=6+Math.floor((n-1)/5)*18,p=isPrime(n);h+='<rect x="'+x+'" y="'+y+'" width="15" height="15" rx="3" fill="'+(p?'var(--hl)':'var(--card)')+'" stroke="'+(p?'var(--blue)':'var(--line)')+'" stroke-width="1.5"/>';}return h+'</svg>';}
+function renderHome(){
+  const u=U(),q=Q(),r=R();
+  app.innerHTML='<section class="hero"><h1>Irrationality</h1><p class="tag serif">'+u.tag+'</p><p class="lead">'+u.lead+'</p></section>'+
+    '<div class="games"><a class="gcard" href="#sqrt2">'+miniSquare()+'<div><b class="serif">'+q.title+'</b><p>'+q.card+'</p><span class="btn">'+u.play+'</span></div></a>'+
+    '<a class="gcard" href="#primes">'+miniPrimes()+'<div><b class="serif">'+r.title+'</b><p>'+r.card+'</p><span class="btn">'+u.play+'</span></div></a></div>'+
+    '<p class="muted note">'+u.pen+'</p><p class="foot">'+u.pun+'</p>';
+}
+function renderGame(){
+  const g=G==='sq'?Q():R(),st=S[G];
+  app.innerHTML='<a class="back" href="#">'+U().back+'</a><header class="ghead"><h2>'+g.title+'</h2><p class="sub">'+g.sub+'</p><nav class="nav" aria-label="Levels">'+g.nav.map((n,i)=>'<button data-go="'+i+'" class="'+(i===st.s?'on':(i<st.s?'done':''))+'">'+n+'</button>').join('')+'</nav></header><div id="stage"></div>';
+  (G==='sq'?[sqPro,sqL1,sqL2,l3Render,sqFin]:[prPro,prL1,prL2,l3Render,prFin])[st.s]();
+}
+function goStage(s){S[G].s=s;renderGame();const h=document.querySelector('.ghead');if(h)h.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});}
+
+/* ---------- the √2 duel ---------- */
+const FR=[[3,2],[7,5],[17,12],[41,29],[99,70]];
+function sqPro(){
+  const p=Q().pro;
+  $('stage').innerHTML=say(p.say)+'<figure><svg class="board" viewBox="0 0 320 272" role="img" aria-label="'+p.figAria+'">'+
+    '<rect x="50" y="30" width="200" height="200" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="50" y1="230" x2="250" y2="30" stroke="var(--blue)" stroke-width="2.5"/>'+
+    '<g stroke="var(--ink)" stroke-width="1.6"><line x1="50" y1="232" x2="50" y2="242"/><line x1="90" y1="232" x2="90" y2="242"/><line x1="130" y1="232" x2="130" y2="242"/><line x1="170" y1="232" x2="170" y2="242"/><line x1="210" y1="232" x2="210" y2="242"/><line x1="250" y1="232" x2="250" y2="242"/></g>'+
+    '<g stroke="var(--blue)" stroke-width="1.8"><line x1="74.74" y1="198.18" x2="81.82" y2="205.26"/><line x1="103.03" y1="169.89" x2="110.11" y2="176.97"/><line x1="131.31" y1="141.61" x2="138.39" y2="148.69"/><line x1="159.6" y1="113.32" x2="166.68" y2="120.4"/><line x1="187.88" y1="85.04" x2="194.96" y2="92.12"/><line x1="216.17" y1="56.75" x2="223.25" y2="63.83"/><line x1="244.45" y1="28.47" x2="251.53" y2="35.55"/></g>'+
+    '<circle cx="249" cy="31" r="13" fill="none" stroke="var(--red)" stroke-width="2"/><line x1="236" y1="21" x2="226" y2="14" stroke="var(--red)" stroke-width="1.6"/>'+
+    '<text x="222" y="16" text-anchor="end" style="fill:var(--red)">'+p.figTop+'</text><text x="150" y="262" text-anchor="middle">'+p.figSide+'</text>'+
+    '<text x="140" y="118" text-anchor="middle" transform="rotate(-45 140 118)" style="fill:var(--blue)">'+p.figDiag+'</text></svg></figure>'+
+    '<ul class="rules">'+p.rules.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="acts"><button class="btn" data-go="1">'+p.go+'</button></div>';
+}
+function digits(p,q){const s=(p/q).toFixed(8),r=Math.SQRT2.toFixed(8);let m=0;while(m<s.length&&s[m]===r[m])m++;return '<b>'+s.slice(0,m)+'</b>'+s.slice(m);}
+function ladder(){
+  const L=S.sq.l1;if(!L.done)return '';
+  let h='<div><span class="f">√2</span><span><b>'+Math.SQRT2.toFixed(8)+'</b>…</span></div>';
+  for(let k=0;k<L.done;k++){const [p,q]=FR[k],d=p*p-2*q*q;h+='<div><span class="f">'+p+'/'+q+'</span><span>'+digits(p,q)+'</span><span class="muted">'+(p*p)+' − '+(2*q*q)+' = '+(d>0?'+1':'−1')+'</span></div>';}
+  return h;
+}
+function sqL1(){
+  const c=Q().l1,L=S.sq.l1,fin=L.i>=FR.length;
+  let h;
+  if(fin)h=say(c.endSay)+'<div class="card"><p>'+c.end+'</p><div class="acts"><button class="btn" data-go="2">'+c.toL2+'</button></div></div>';
+  else{
+    const [p,q]=FR[L.i],d=p*p-2*q*q;
+    h=say(c.says[L.i]+p+'/'+q+U().stop)+'<div class="card"><div class="fracrow"><div class="frac" aria-live="polite"><span>'+p+'</span><i></i><span>'+q+'</span></div><p class="muted">'+c.inst+'</p></div>'+
+      '<form class="calc" novalidate><label for="l1a">'+V('p')+'² =</label><input id="l1a" inputmode="numeric" autocomplete="off"><label for="l1b">2'+V('q')+'² =</label><input id="l1b" inputmode="numeric" autocomplete="off">'+
+      (L.ok?'':'<div class="acts" style="grid-column:1/-1;margin-top:4px"><button class="btn" type="submit">'+c.check+'</button><button class="btn ghost" type="button" data-sq="hint">'+(L.hint>=1?c.reveal:c.hint)+'</button></div>')+'</form>'+
+      '<div class="fb" id="fb" aria-live="polite">'+(L.ok?okl(c.ok(p*p,2*q*q,d>0?'+1':'−1'))+'<div class="acts"><button class="btn" data-sq="next1">'+(L.i+1<FR.length?c.next:c.last)+'</button></div>':'')+'</div></div>';
+  }
+  h+='<div class="ladder" aria-label="'+c.ladderAria+'">'+ladder()+'</div>';
+  if(!fin)h+='<div class="acts"><button class="btn ghost" data-go="2">'+c.skip+'</button></div>';
+  $('stage').innerHTML=h;
+}
+function sqHintStr(n){if(n<10)return n+'² = '+n+' × '+n;const a=Math.floor(n/10),b=n%10;return n+'² = ('+(a*10)+' + '+b+')² = '+(a*a*100)+' + '+(2*a*10*b)+' + '+(b*b);}
+
+/* fold geometry: isosceles right triangle with right angle R, fold vertex X, other vertex Y */
+const P=(x,y)=>({x,y}),ad=(a,b)=>P(a.x+b.x,a.y+b.y),sb=(a,b)=>P(a.x-b.x,a.y-b.y),ml=(a,k)=>P(a.x*k,a.y*k),ln=a=>Math.hypot(a.x,a.y);
+const T0={R:P(40,250),X:P(40,30),Y:P(260,250)};
+function geo(t){
+  const D=ad(t.X,ml(sb(t.Y,t.X),ln(sb(t.R,t.X))/ln(sb(t.Y,t.X))));
+  const E=ad(t.R,ml(sb(t.Y,t.R),ln(sb(t.Y,D))/ln(sb(t.Y,t.R))));
+  const u=sb(E,t.X),k=((t.R.x-t.X.x)*u.x+(t.R.y-t.X.y)*u.y)/(u.x*u.x+u.y*u.y);
+  return {D,E,F:ad(t.X,ml(u,k))};
+}
+const MAXN=10,TR=[T0];
+for(let i=0;i<MAXN+1;i++){const g=geo(TR[i]);TR.push({R:g.D,X:g.E,Y:TR[i].Y});}
+const GE=TR.map(geo);
+function poly(a,f,s,w){return '<polygon points="'+a.map(p=>p.x+','+p.y).join(' ')+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';}
+function paper(n,t){
+  const pp=$('pp');if(!pp)return;
+  let h='';
+  if(n===0&&t==null)h+=poly([T0.R,T0.X,T0.Y],'var(--paper)','var(--ink)',1.6);
+  for(let i=0;i<n;i++)h+=poly([TR[i].X,GE[i].D,GE[i].E],'var(--flap)','var(--ink)',1.1);
+  if(t!=null){
+    const tr=TR[n],g=GE[n],front=n===0?'var(--paper)':'var(--hl)',c=Math.cos(Math.PI*t);
+    h+=poly([tr.X,g.E,tr.Y],front,'var(--blue)',1.6);
+    h+=poly([tr.X,ad(g.F,ml(sb(tr.R,g.F),c)),g.E],c>=0?front:'var(--flap)','var(--ink)',1.2);
+  }else if(n>0)h+=poly([TR[n].R,TR[n].X,TR[n].Y],'var(--hl)','var(--blue)',2);
+  pp.innerHTML=h;
+}
+function tx(x,y,s,c){return '<text x="'+x+'" y="'+y+'" class="vl"'+(c?' style="fill:'+c+'"':'')+' text-anchor="middle">'+s+'</text>';}
+function labels(){
+  const lb=$('lb');if(!lb)return;
+  const L=S.sq.l2,n=L.n,st=L.step+(L.ans?1:0);
+  if(n>1){lb.innerHTML='';return;}
+  let h=tx(30,28,'A')+tx(272,266,'B')+tx(28,266,'C');
+  if(n===0)h+=tx(26,146,'q')+tx(150,272,'q')+tx(160,128,'p');
+  else{
+    const D=GE[0].D,E=GE[0].E,B='var(--blue)';
+    h+=tx(D.x+12,D.y-6,'D')+tx(E.x,268,'E')+tx(127,99,'q');
+    if(st>=2)h+=tx(240,210,'p − q',B);
+    if(st>=3)h+=tx(145,204,'p − q',B)+tx(196,272,'2q − p',B);
+  }
+  lb.innerHTML=h;
+}
+function setVB(a){VB=a;const s=$('fold');if(s)s.setAttribute('viewBox',a.join(' '));}
+function vbFor(tr){
+  const xs=[tr.R.x,tr.X.x,tr.Y.x],ys=[tr.R.y,tr.X.y,tr.Y.y];
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  let w=(x1-x0)*1.75,h=(y1-y0)*1.75;
+  if(w/h>320/280)h=w*280/320;else w=h*320/280;
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  return [cx-w/2,cy-h/2,w,h];
+}
+const ease=k=>k<0.5?2*k*k:1-((-2*k+2)**2)/2;
+function anim(d,step,done){const t0=performance.now(),dur=RM?0:d;function f(now){const k=dur?Math.min(1,(now-t0)/dur):1;step(ease(k));if(k<1)requestAnimationFrame(f);else done();}requestAnimationFrame(f);}
+function foldNow(){
+  if(busy)return;busy=true;
+  const L=S.sq.l2,n=L.n;
+  if(n>0){const lb=$('lb');if(lb)lb.innerHTML='';}
+  anim(1100,e=>paper(n,e),()=>{
+    L.n=n+1;
+    if(n===0){L.step=1;L.ans=false;busy=false;paper(1,null);labels();sqCard();return;}
+    paper(L.n,null);
+    const a=VB.slice(),b=vbFor(TR[L.n]);
+    anim(650,e=>setVB(a.map((x,i)=>x+(b[i]-x)*e)),()=>{busy=false;sqCard();labels();});
+  });
+}
+function sqL2(){
+  const c=Q().l2;
+  $('stage').innerHTML=say(c.say)+'<p style="margin:14px 0 0">'+c.intro+'</p><figure><svg class="board" id="fold" viewBox="'+VB.join(' ')+'" role="img" aria-label="'+c.svgAria+'"><g id="pp"></g><g id="lb"></g></svg></figure><div class="card" id="l2card" aria-live="polite"></div>';
+  if(!busy)paper(S.sq.l2.n,null);
+  labels();sqCard();
+}
+function sqCard(){
+  const c=Q().l2,L=S.sq.l2,el=$('l2card');if(!el)return;
+  if(L.n===0){el.innerHTML='<p>'+c.fold0+'</p><div class="acts"><button class="btn" data-sq="fold">'+c.foldBtn+'</button></div>';return;}
+  if(L.step===1||L.step===2){
+    const q=c.q[L.step-1];
+    el.innerHTML='<p>'+q.q+'</p><div class="opts">'+q.o.map((o,i)=>'<button class="opt'+(L.ans&&i===q.a?' ok':'')+'" data-q2="'+i+'">'+o+'</button>').join('')+'</div><div class="fb"><div id="l2err"></div>'+(L.ans?okl(q.y)+'<div class="acts"><button class="btn" data-sq="cont">'+U().cont+'</button></div>':'')+'</div>';
+    return;
+  }
+  if(L.step===3&&L.n===1){el.innerHTML='<p>'+c.sum1+'</p><p>'+c.sum2+'</p><div class="acts"><button class="btn" data-sq="fold">'+c.sumBtn+'</button></div>';return;}
+  const n=L.n;let chain=V('q');for(let i=1;i<=n;i++)chain+=' &gt; '+V('q')+sub(i);
+  let h='<p>'+c.folded(n,chain)+'</p>';
+  if(n>=4)h+='<p>'+c.concl+'</p>';
+  h+='<div class="acts">'+(n<MAXN?'<button class="btn'+(n>=4?' ghost':'')+'" data-sq="fold">'+c.again+'</button>':'')+(n>=4?'<button class="btn" data-go="3">'+c.toL3+'</button>':'')+'</div>';
+  if(n>=MAXN)h+='<p class="muted">'+c.limit+'</p>';
+  el.innerHTML=h;
+}
+const F4=[[3,2],[7,5],[17,12],[41,29],[99,70],[239,169]];
+function sqFin(){
+  const f=Q().fin,k=S.sq.l4.pick;
+  let [p,q]=F4[k],ch='';
+  for(;;){
+    const d=p*p-2*q*q;
+    ch+='<div class="c"><span class="pq">('+p+', '+q+')</span><span>'+p+'² − 2·'+q+'² = <span class="sg '+(d>0?'blue':'red')+'">'+(d>0?'+':'−')+Math.abs(d)+'</span></span>'+(q===0?'<span class="muted">'+f.degen+'</span>':'')+'</div>';
+    if(q===0)break;
+    ch+='<div class="ar">'+f.arrow+'</div>';
+    [p,q]=[2*q-p,p-q];
+  }
+  $('stage').innerHTML=say(f.say)+'<div class="card"><p>'+f.pick+'</p><div class="picks">'+F4.map((x,i)=>'<button data-k="'+i+'" class="'+(i===k?'on':'')+'">'+x[0]+'/'+x[1]+'</button>').join('')+'</div><div class="chain">'+ch+'</div></div>'+
+    '<div class="card"><p>'+f.p1+'</p><p>'+f.p2+'</p></div><details><summary>'+f.expT+'</summary><p>'+f.exp+'</p></details>'+
+    '<div class="card"><p class="serif big">'+f.readT+'</p><p>'+f.read+'</p></div><p class="muted small" style="margin:14px 0 0">'+f.credit+'</p>'+
+    '<div class="acts"><button class="btn ghost" data-sq="again">'+U().again+'</button><a class="btn ghost" href="#">'+U().home+'</a></div>';
+}
+function sqClick(b){
+  const d=b.dataset;
+  if(d.sq==='hint'){
+    const L=S.sq.l1,c=Q().l1;if(L.i>=FR.length)return;const [p,q]=FR[L.i];
+    if(L.hint<1){L.hint=1;setFb('fb',okl(sqHintStr(p)+'<br>'+c.hintQ+sqHintStr(q)+c.hintQ2));b.textContent=c.reveal;}
+    else{$('l1a').value=p*p;$('l1b').value=2*q*q;setFb('fb',okl(c.filled));}
+    return;
+  }
+  if(d.sq==='next1'){const L=S.sq.l1;L.i++;L.ok=false;L.hint=0;sqL1();const f=$('l1a');if(f)f.focus({preventScroll:true});return;}
+  if(d.sq==='fold'){foldNow();return;}
+  if(d.q2!=null){
+    const L=S.sq.l2;if(L.ans||busy)return;const q=Q().l2.q[L.step-1];
+    if(+d.q2===q.a){L.ans=true;sqCard();labels();}else{b.classList.add('no');setFb('l2err',pen(q.n));}
+    return;
+  }
+  if(d.sq==='cont'){const L=S.sq.l2;L.step++;L.ans=false;sqCard();labels();return;}
+  if(d.k!=null){S.sq.l4.pick=+d.k;sqFin();return;}
+  if(d.sq==='again'){S.sq=freshSq();VB=[0,0,320,280];goStage(0);return;}
+  l3Click(b);
+}
+function sqSubmit(){
+  const L=S.sq.l1,c=Q().l1;if(L.ok||L.i>=FR.length)return;
+  const [p,q]=FR[L.i];
+  const ra=$('l1a').value.replace(/[\s,，]/g,''),rb=$('l1b').value.replace(/[\s,，]/g,'');
+  if(!ra||!rb){setFb('fb',pen(c.empty));return;}
+  if(!/^\d+$/.test(ra)||!/^\d+$/.test(rb)){setFb('fb',pen(c.nonnum));return;}
+  const okA=+ra===p*p,okB=+rb===2*q*q;
+  if(okA&&okB){L.ok=true;L.done=Math.max(L.done,L.i+1);sqL1();return;}
+  setFb('fb',pen(!okA&&!okB?c.bothBad:(!okA?c.pBad:c.qBad)));
+}
+
+/* ---------- level 3, shared by both duels ---------- */
+function l3Data(){return (G==='sq'?Q():R()).l3;}
+function l3List(){const L=S[G].l3;return l3Data().qs.filter(x=>x.lv<=L.lvl);}
+function l3Meta(){const u=U(),c=l3Data(),L=S[G].l3;return u.strictL+c.levels[L.lvl-1].t+' · '+u.qOf(L.q+1,l3List().length)+' · '+u.rejected(L.wrong);}
+function recap(c,lean){
+  const u=U();
+  return '<div class="recap"><p class="serif mid">'+u.recapTitle+'</p><p class="muted small">'+(lean?u.recapSubLean:u.recapSub)+'</p><ol class="rc">'+
+    c.steps.map(s=>'<li><b>'+s.s+'</b><div class="by">'+u.by+s.by+'</div>'+(lean?'<div class="why">'+s.w+'</div>':'')+'</li>').join('')+'</ol>'+
+    (lean?'<p>'+u.recapLean+'</p>':'<p class="muted">'+u.recapLock+'</p>')+'</div>';
+}
+function l3Render(){
+  const u=U(),c=l3Data(),L=S[G].l3;
+  let h;
+  if(L.q<0){
+    h=say(c.open)+'<div class="card"><p>'+u.pick+'</p><div class="lv">'+c.levels.map((x,i)=>'<button data-lv="'+(i+1)+'" class="'+(i+1===L.lvl?'on':'')+'"><b>'+x.t+'</b><span>'+x.d+'</span></button>').join('')+'</div>'+
+      (L.lvl===3?'<p class="muted small">'+c.leanNote+'</p>':'')+'<div class="acts"><button class="btn" data-l3="start">'+u.start+'</button></div></div>';
+  }else if(L.fin){
+    h=say(u.concede)+'<div class="card"><p class="serif big">'+u.won+'</p><p class="meta" style="margin:6px 0 0">'+u.strictL+c.levels[L.lvl-1].t+' · '+u.rejected(L.wrong)+'</p>'+recap(c,L.lvl===3)+
+      '<div class="acts">'+(L.lvl<3?'<button class="btn ghost" data-l3="up">'+u.harder+c.levels[L.lvl].t+'</button>':'')+'<button class="btn" data-go="4">'+u.toFin+'</button></div></div>';
+  }else{
+    const list=l3List(),q=list[L.q];
+    h=say(q.q)+'<div class="card" aria-live="polite"><p class="meta" id="l3meta">'+l3Meta()+'</p>'+opts(q.o,'a',L.ans)+'<div class="fb"><div id="l3err"></div>'+
+      (L.ans?okl(u.yes[L.q%u.yes.length])+'<div class="acts"><button class="btn" data-l3="next">'+(L.q+1>=list.length?u.anyMore:u.nextQ)+'</button></div>':'')+'</div></div>';
+  }
+  $('stage').innerHTML=h;
+}
+function l3Click(b){
+  const d=b.dataset,L=S[G].l3;
+  if(d.lv){L.lvl=+d.lv;l3Render();return;}
+  if(d.l3==='start'||d.l3==='up'){if(d.l3==='up')L.lvl++;Object.assign(L,{q:0,wrong:0,fin:false,ans:false});l3Render();return;}
+  if(d.l3==='next'){if(L.q+1>=l3List().length)L.fin=true;else L.q++;L.ans=false;l3Render();const s=$('stage');if(s)s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});return;}
+  if(d.a!=null){
+    if(L.ans||L.fin||L.q<0)return;
+    const o=l3List()[L.q].o[+d.a];
+    if(!o[1]){L.ans=true;l3Render();}
+    else{L.wrong++;b.classList.add('no');setFb('l3err',pen(o[1]));const m=$('l3meta');if(m)m.textContent=l3Meta();}
+  }
+}
+
+/* ---------- the primes duel ---------- */
+const PR1=[{type:'pick'},{type:'wit',n:91},{type:'wit',n:57},{type:'ex',n:97},{type:'pick'}];
+const P47=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const L2R=[{t:'name',list:[2,3,5]},{t:'name',list:P47},{t:'intro'},{t:'eu',list:[2,3,5]},{t:'eu',list:[3,5]},{t:'eu',list:[2,3,5,7,11,13]},{t:'build'}];
+const EM=['2','3','7','43','13','53','5','6221671','38709183810571','139','2801','11','17','5471','52662739','23003'];
+const chips=a=>'<div class="chips">'+a.map(p=>'<span>'+p+'</span>').join('')+'</div>';
+const prodOf=a=>a.reduce((x,y)=>x*y,1);
+function partials(a){let x=1;const s=[];for(const p of a){const y=x*p;if(x>1)s.push(x+' × '+p+' = '+y);x=y;}return s.join(LANG==='zh'?'，':', ');}
+function prPro(){
+  const p=R().pro;
+  let grid='';for(let n=1;n<=100;n++)grid+='<span'+(n===1?' class="one"':(isPrime(n)?' class="pr"':''))+'>'+n+'</span>';
+  const C=[25,21,16,16,17,14,16,14,15,14];
+  const bars=C.map((x,i)=>'<div><span>'+(i*100+1)+'–'+(i*100+100)+'</span><i style="width:'+(x*4)+'%"></i><b>'+x+'</b></div>').join('');
+  $('stage').innerHTML=say(p.say)+'<figure class="card"><div class="hund" aria-label="'+p.gridAria+'">'+grid+'</div><p class="cap">'+p.cap1+'</p><div class="bars" aria-label="'+p.barsAria+'">'+bars+'</div><p class="cap">'+p.cap2+'</p></figure>'+
+    '<ul class="rules">'+p.rules.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="acts"><button class="btn" data-go="1">'+p.go+'</button></div>';
+}
+function prL1(){
+  const c=R().l1,L=S.pr.d1,fin=L.i>=PR1.length;
+  let h='<div class="card def"><p class="serif mid">'+c.defT+'</p><p>'+c.defIntro+'</p><ol>'+c.def.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  if(fin){$('stage').innerHTML=h+say(c.endSay)+'<div class="card"><p class="serif mid">'+c.sumT+'</p>'+c.sum.map(x=>'<p>'+x+'</p>').join('')+'<div class="acts"><button class="btn" data-go="2">'+c.toL2+'</button></div></div>';return;}
+  const D=c.rounds[L.i],T=PR1[L.i];
+  h+=say(D.say)+'<div class="card" aria-live="polite"><p>'+D.q+'</p>';
+  if(T.type==='pick')h+=opts(D.o,'d1',L.ok);
+  else if(T.type==='wit')h+=L.ok?'':form('d1in',c.check,c.hint);
+  else{
+    h+='<div class="cands">'+[2,3,4,5,6,7,8,9].map(x=>'<button data-t="'+x+'" class="'+(L.t.includes(x)?'tt':'')+'">'+x+'</button>').join('')+'</div>';
+    h+='<div class="tlog">'+L.t.slice().sort((a,b)=>a-b).map(x=>'<div>97 = '+x+' × '+Math.floor(97/x)+' + '+(97%x)+'</div>').join('')+'</div>';
+    if(L.t.length===8){
+      h+='<p style="margin-top:12px">'+c.exAsk+'</p>'+opts(c.exq,'ex',L.e1);
+      if(L.e1)h+='<p style="margin-top:14px">'+c.ex2Ask+'</p>'+opts(c.exq2,'ex2',L.ok);
+    }
+  }
+  h+='<div class="fb"><div id="d1err"></div>'+(L.ok?okl(D.after)+'<div class="acts"><button class="btn" data-pr="d1next">'+(L.i+1<PR1.length?c.next:c.last)+'</button></div>':'')+'</div></div>';
+  h+='<div class="acts"><button class="btn ghost" data-go="2">'+c.skip+'</button></div>';
+  $('stage').innerHTML=h;
+}
+function prL2(){
+  const c=R().l2,L=S.pr.l2,T=L2R[L.r];
+  let h=say(c.says[L.r])+'<div class="card" aria-live="polite">';
+  const fb=(x)=>'<div class="fb"><div id="l2err"></div>'+(x||'')+'</div>';
+  if(T.t==='name'){
+    h+=chips(T.list)+'<p style="margin-top:12px">'+c.nameAsk+'</p>'+(L.ok?'':form('l2in',c.check))+
+      fb(L.ok?okl(L.msg)+'<div class="acts"><button class="btn" data-pr="next2">'+c.nameNext[Math.min(L.r,1)]+'</button></div>':'');
+  }else if(T.t==='intro'){
+    h+='<p>'+c.introTxt+'</p><div class="acts"><button class="btn" data-pr="next2">'+c.introBtn+'</button></div>';
+  }else if(T.t==='eu'){
+    const N=prodOf(T.list)+1,e=T.list.join(' × ');
+    h+=chips(T.list);
+    if(L.ph===0)h+='<p style="margin-top:12px">'+c.computeN(e)+'</p>'+form('l2in',c.checkN)+fb();
+    else{
+      h+='<p style="margin-top:12px">'+c.nIs(e,N)+'</p>';
+      if(L.ph===1)h+='<p>'+c.remAsk+'</p>'+opts(c.remOpts.map(x=>[x,'']),'rm',false)+fb();
+      else if(L.ph===2)h+=pen(c.chal16)+opts(c.chalOpts.map(x=>[x,'']),'ch',false)+fb();
+      else{
+        if(L.why==='rem')h+=okl(c.remWhy);
+        if(L.why==='chal')h+=okl(c.chalWhy);
+        if(N===30031&&!L.ok)h+=pen(c.chal30031);
+        h+='<p style="margin-top:12px">'+c.factorAsk(N)+'</p>'+(L.ok?'':form('l2in',c.check,N===30031?c.hintBtn:''))+
+          fb(L.ok?okl(c.lesson[N])+'<div class="acts"><button class="btn" data-pr="next2">'+c.nextRound+'</button></div>':'');
+      }
+    }
+  }else{
+    const B=c.build;
+    h+='<ol class="proof">'+B.slice(0,L.b).map(x=>'<li>'+x.step+'</li>').join('')+'</ol>';
+    if(L.bw)h+=okl(B[L.b-1].why)+'<div class="acts"><button class="btn" data-pr="bcont">'+U().cont+'</button></div>';
+    else if(L.b<B.length)h+='<p style="margin-top:12px">'+B[L.b].q+'</p>'+opts(B[L.b].o,'bd',false)+fb();
+    else h+=okl(c.buildDone)+'<div class="acts"><button class="btn" data-go="3">'+c.toL3+'</button></div>';
+  }
+  $('stage').innerHTML=h+'</div>';
+}
+function prFin(){
+  const f=R().fin,k=S.pr.l4.k;
+  const mach=EM.slice(0,k).map((t,i)=>'<span class="'+(i===k-1?'new':'')+'">'+t+'</span>').join('')||'<span class="emp">'+f.empty+'</span>';
+  let s=f.notStarted;
+  if(k>0){
+    let prod=1n;for(let i=0;i<k-1;i++)prod*=BigInt(EM[i]);
+    const N=prod+1n,t=BigInt(EM[k-1]),ns=N.toString();
+    const e=k===1?f.exprEmpty:(k<=6?EM.slice(0,k-1).join(' × ')+' + 1':f.exprFirst(k-1));
+    if(N%t!==0n)s=U().fail;
+    else if(ns.length<=16)s=N===t?f.stepPrime(k,e,ns):f.stepComp(k,e,ns,EM[k-1],(N/t).toString());
+    else s=f.stepBig(k,e,ns.length,EM[k-1]);
+    if(k>=EM.length)s+='<br><span class="muted">'+f.more+'</span>';
+  }
+  $('stage').innerHTML=say(f.say)+'<div class="card"><p>'+f.intro+'</p><div class="mach" aria-live="polite">'+mach+'</div><div class="step">'+s+'</div>'+
+    '<div class="acts">'+(k<EM.length?'<button class="btn" data-pr="run">'+f.run+'</button>':'')+'<button class="btn ghost" data-pr="reset">'+f.reset+'</button></div><p class="muted small">'+f.note+'</p></div>'+
+    '<div class="card"><p class="serif mid">'+f.openT+'</p><p>'+f.open+'</p><p class="small"><a href="https://en.wikipedia.org/wiki/Euclid%E2%80%93Mullin_sequence" target="_blank" rel="noopener">'+f.wiki+'</a></p></div>'+
+    '<details><summary>'+f.expT+'</summary><p>'+f.exp+'</p><p class="small"><a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/dirichleteuclid.pdf" target="_blank" rel="noopener">'+f.conrad+'</a></p></details>'+
+    '<div class="card"><p class="serif mid">'+f.exerT+'</p><p>'+f.exer+'</p></div>'+
+    '<div class="card"><p class="serif big">'+f.ruleT+'</p><p>'+f.rule+'</p></div>'+
+    '<div class="acts"><button class="btn ghost" data-pr="again">'+U().again+'</button><a class="btn ghost" href="#">'+U().home+'</a></div>';
+}
+function prNext2(){const L=S.pr.l2;L.r=Math.min(L.r+1,L2R.length-1);L.ph=0;L.ok=false;L.h=0;L.msg='';L.why='';prL2();const f=$('l2in');if(f)f.focus({preventScroll:true});}
+function prClick(b){
+  const d=b.dataset;
+  /* level 1 */
+  if(d.pr==='d1next'){const L=S.pr.d1;L.i++;L.ok=false;L.t=[];L.e1=false;prL1();const f=$('d1in');if(f)f.focus({preventScroll:true});return;}
+  if(d.hint&&S.pr.s===1){const D=R().l1.rounds[S.pr.d1.i];if(D&&D.hint)setFb('d1err',okl(D.hint));return;}
+  if(d.t){const L=S.pr.d1,x=+d.t;if(!L.t.includes(x))L.t.push(x);prL1();return;}
+  if(d.ex!=null){const L=S.pr.d1;if(L.e1)return;const o=R().l1.exq[+d.ex];if(!o[1]){L.e1=true;prL1();}else{b.classList.add('no');setFb('d1err',pen(o[1]));}return;}
+  if(d.ex2!=null){const L=S.pr.d1;if(L.ok)return;const o=R().l1.exq2[+d.ex2];if(!o[1]){L.ok=true;prL1();}else{b.classList.add('no');setFb('d1err',pen(o[1]));}return;}
+  if(d.d1!=null){const L=S.pr.d1;if(L.ok)return;const o=R().l1.rounds[L.i].o[+d.d1];if(!o[1]){L.ok=true;prL1();}else{b.classList.add('no');setFb('d1err',pen(o[1]));}return;}
+  /* level 2 */
+  if(d.pr==='next2'){prNext2();return;}
+  if(d.hint&&S.pr.s===2){const L=S.pr.l2,c=R().l2;L.h++;setFb('l2err',okl(L.h<2?c.hint1:c.hint2));return;}
+  if(d.rm!=null){const L=S.pr.l2,c=R().l2,k=+d.rm;if(k===1){L.ph=3;L.why='rem';prL2();}else{b.classList.add('no');setFb('l2err',pen(k===0?c.rem0:c.rem2));}return;}
+  if(d.ch!=null){const L=S.pr.l2,c=R().l2;if(+d.ch===1){L.ph=3;L.why='chal';prL2();}else{b.classList.add('no');setFb('l2err',pen(c.chalNo));}return;}
+  if(d.bd!=null){const L=S.pr.l2,B=R().l2.build;if(L.bw||L.b>=B.length)return;const o=B[L.b].o[+d.bd];if(!o[1]){L.b++;L.bw=true;prL2();}else{b.classList.add('no');setFb('l2err',pen(o[1]));}return;}
+  if(d.pr==='bcont'){S.pr.l2.bw=false;prL2();return;}
+  /* finale */
+  if(d.pr==='run'){if(S.pr.l4.k<EM.length){S.pr.l4.k++;prFin();}return;}
+  if(d.pr==='reset'){S.pr.l4.k=0;prFin();return;}
+  if(d.pr==='again'){S.pr=freshPr();goStage(0);return;}
+  l3Click(b);
+}
+function prSubmit(){
+  const s=S.pr.s;
+  if(s===1){
+    const L=S.pr.d1,T=PR1[L.i],c=R().l1;if(!T||T.type!=='wit'||L.ok)return;
+    const r=readInt($('d1in')),n=T.n;
+    if(r.e){setFb('d1err',pen(U()[r.e]));return;}
+    const x=r.n;
+    if(x===1||x===n){setFb('d1err',pen(c.trivial(n)));return;}
+    if(x<1||x>n){setFb('d1err',pen(c.tooBig(n)));return;}
+    if(n%x===0){L.ok=true;prL1();return;}
+    setFb('d1err',pen(c.notDiv(n,x)));return;
+  }
+  if(s!==2)return;
+  const L=S.pr.l2,T=L2R[L.r],c=R().l2,r=readInt($('l2in'));
+  if(r.e){setFb('l2err',pen(U()[r.e]));return;}
+  const x=r.n;
+  if(T.t==='name'){
+    if(x<2){setFb('l2err',pen(c.notGT1));return;}
+    if(!isPrime(x)){setFb('l2err',pen(c.nameNotPrime(x,spf(x))));return;}
+    if(T.list.includes(x)){setFb('l2err',pen(c.nameOnList(x)));return;}
+    L.ok=true;L.msg=c.nameOk(x)+(L.r===1?c.nameHow:'');prL2();return;
+  }
+  if(T.t!=='eu')return;
+  const N=prodOf(T.list)+1;
+  if(L.ph===0){
+    if(x===N){L.ph=L.r===3?1:(N===16?2:3);prL2();}
+    else setFb('l2err',pen(c.wrongN+(T.list.length>2?c.stepwise(partials(T.list)):'')));
+    return;
+  }
+  if(L.ok)return;
+  if(x<2){setFb('l2err',pen(c.notGT1));return;}
+  if(N%x!==0){setFb('l2err',pen(c.fNotDiv(N,x,T.list.includes(x))));return;}
+  if(!isPrime(x)){const dd=spf(x);setFb('l2err',pen(x===N?c.fSelf(N,dd):c.fNotPrime(x,N,dd)));return;}
+  L.ok=true;prL2();
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!G)return;
+  if(b.dataset.go!=null){if(!busy)goStage(+b.dataset.go);return;}
+  if(G==='sq')sqClick(b);else prClick(b);
+});
+app.addEventListener('submit',e=>{e.preventDefault();if(G==='sq')sqSubmit();else if(G==='pr')prSubmit();});
+document.querySelector('.lang').addEventListener('click',e=>{
+  const b=e.target.closest('[data-lang]');if(!b||busy||b.dataset.lang===LANG)return;
+  LANG=b.dataset.lang;try{localStorage.setItem('irrationality-lang',LANG);}catch(err){}
+  render();
+});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
